@@ -44,12 +44,13 @@
 \usepackage[utf8]{inputenc}
 \usepackage{url} 
 \usepackage{hyperref}
-\hypersetup{hidelinks}
+\hypersetup{hidelinks,pdfauthor={Gregory Paradis; Kathleen Coupland; Elaheh Ghasemi; Salar Ghotb; Walter Yan}}
 \usepackage{xurl}
 %% The lineno packages adds line numbers. Start line numbering with
 %% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
 %% for the whole article with \linenumbers.
 \usepackage{lineno}
+\usepackage{setspace}
 
 %% creates acronyms but doesn't present them as a list at the start of the document.
 \usepackage[nolist]{acronym}
@@ -61,6 +62,9 @@
 \journal{Canadian Journal of Forest Research}
 
 \begin{document}
+\doublespacing
+\newpageafter{author}
+\myfooter[C]{\thepage}
 
 \begin{frontmatter}
 
@@ -107,7 +111,9 @@
 %%             state={},
 %%             country={}}
 
-\author[inst1]{Gregory Paradis}
+\author[inst1]{Gregory Paradis\corref{cor1}}
+\ead{gregory.paradis@ubc.ca}
+\cortext[cor1]{Corresponding author.}
 
 \affiliation[inst1]{organization={University of British Columbia, Faculty of Forestry and Environmental Stewardship},%Department and Organization
             addressline={2424 Main Mall}, 
@@ -186,7 +192,7 @@ Forest management \sep Climate change mitigation \sep Carbon management \sep Har
 %% main text
 \section{Introduction}
 \label{sec:introduction}
-Forest management affects atmospheric carbon through changes in forest ecosystem stocks, harvested wood products and interactions with other sectors \citep{Nabuurs2007Forestry,hurteau2021role}. Global forests have historically removed a substantial share of fossil-fuel carbon emissions \citep{pan2011large}. Forest carbon is stored in above- and below-ground biomass, dead organic matter (\ac{DOM}) and soils. Quantifying changes in these pools and carbon transfers to harvested wood products provides a foundation for assessing alternative forest management strategies.
+Forest management affects atmospheric carbon through changes in forest ecosystem stocks, harvested wood products and interactions with other sectors \citep{Nabuurs2007Forestry,hurteau2021role}. Global forests have historically removed a substantial share of fossil-fuel carbon emissions \citep{pan2011large}. Forest carbon is stored in above- and below-ground biomass, \ac{DOM} and soils. Quantifying changes in these pools and carbon transfers to harvested wood products provides a foundation for assessing alternative forest management strategies.
 
 \subsection{Forest management and harvested wood products}
 
@@ -467,7 +473,7 @@ All 270 solves returned optimal status (two extrema required the documented no-m
 
 \begin{figure}[p]
     \centering
-    \includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{near_optimal_intervals.pdf}
+    \includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{near_optimal_intervals.pdf}
     \caption{Near-optimal utilized harvest intervals for five timber supply areas at solid-wood half-lives of 30 and 100 years. Each panel compares low (0.5), intermediate (rounded transition midpoint) and high (2.2) displacement factors in tC/tC. Harvest is expressed as a fraction of the volume-maximizing reference. Lines show extrema under the indicated objective tolerances (percent of the absolute baseline optimum); open circles denote the baseline optimum.}
     \label{fig:near_optimal}
 \end{figure}
@@ -491,7 +497,7 @@ The objective telescopes to terminal system stocks and cumulative substitution (
 
 The prescription set comprises clearcutting and no harvest, with operable ages of 80--400 years. The optimizer selects harvest ages within the feasible set; the 120-year reference rotation is a carbon curve compilation convention, not a fixed decision rotation. Partial harvesting and other silvicultural systems are not tested. The 5\% even-flow band also shapes the feasible set. At three TSA 24 reference cells (100-year half-life and displacement factors 0.5, 1.0 and 2.0), six configurations including the baseline test variations in even-flow, horizon and product allocation. The harvest at $df=2.0$ is 2.9--10.3 times that at $df=0.5$ across these configurations, while absolute harvested volumes differ considerably among configurations. Comparisons across horizons necessarily include different accumulation periods. These spot checks support the qualitative direction of the response, not robustness of precise harvest targets. The near-optimal experiment evaluates selected cells, not the entire parameter grid.
 
-Correcting curve age registration and representing history-dependent DOM are priorities for future optimization campaigns. The current results retain the archived curve approximation to characterize its decision sensitivity; they do not establish the robustness of that sensitivity to alternative carbon models. The first-rotation-to-cycle residual alone ranges from $-0.2$\% to $+2.3$\% of initial ecosystem carbon across units. Finally, the displacement factors are expressed per tonne of solid-wood product carbon. Under the 85\% utilization and equal paper--solid split, the transition midpoints at a 100-year half-life correspond to effective credits of 0.40--0.68 tC per tonne of harvested merchantable carbon. Published factors differ in system boundaries and end uses \citep{leskinen2018,weberblaschke2026assessment}; the comparison is illustrative rather than a formal calibration of realized market substitution.
+Future optimization campaigns should correct curve age registration and represent history-dependent DOM. The current results retain the archived curve approximation to characterize its decision sensitivity; they do not establish the robustness of that sensitivity to alternative carbon models. The first-rotation-to-cycle residual alone ranges from $-0.2$\% to $+2.3$\% of initial ecosystem carbon across units. Finally, the displacement factors are expressed per tonne of solid-wood product carbon. Under the 85\% utilization and equal paper--solid split, the transition midpoints at a 100-year half-life correspond to effective credits of 0.40--0.68 tC per tonne of harvested merchantable carbon. Published factors differ in system boundaries and end uses \citep{leskinen2018,weberblaschke2026assessment}; the comparison is illustrative rather than a formal calibration of realized market substitution.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -502,7 +508,7 @@ Across five interior British Columbia landscapes, contrasting harvested wood pro
 
 \section*{CRediT authorship contribution statement}
 \label{sec: CRediT}
-\textbf{Gregory Paradis:} Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing -- original draft, Writing -- review and editing. \textbf{Kathleen Coupland:} Conceptualization, Methodology, Software, Formal analysis, Investigation, Writing -- original draft. \textbf{Elaheh Ghasemi:} Writing -- review and editing. \textbf{Salar Ghotb:} Writing -- review and editing. \textbf{Walter Yan:} Conceptualization, Data curation, Writing -- review and editing.
+\textbf{G.P.:} Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing -- original draft, Writing -- review and editing. \textbf{K.C.:} Conceptualization, Methodology, Software, Formal analysis, Investigation, Writing -- original draft. \textbf{E.G.:} Writing -- review and editing. \textbf{S.G.:} Writing -- review and editing. \textbf{W.Y.:} Conceptualization, Data curation, Writing -- review and editing.
 
 
 \section*{Competing interests}
@@ -514,13 +520,13 @@ This work was supported by the Natural Sciences and Engineering Research Council
 
 \section*{Acknowledgements}
 \label{sec:acknowledgments}
-The authors used ChatGPT (GPT-6.2 for the final revision) for manuscript review, drafting and editing.
+The authors used ChatGPT for manuscript review, drafting and editing (GPT-6.2 for the final revision).
 % Confirm ChatGPT model/version(s) and actual usage before submission.
 
 
 \section*{Data availability statement}
 \label{sec: data availability}
-The data and code supporting this study are available in the UBC-FRESH fresh-yan repository (\url{https://github.com/UBC-FRESH/fresh-yan}), which contains the model inputs, the generated model records, and the analysis scripts; the original campaign release v0.1.3 is archived on Zenodo (\url{https://doi.org/10.5281/zenodo.23518081}). The added near-optimality, replay and audit records are archived in release \texttt{v0.2.0-rc1} on Zenodo (\url{https://doi.org/10.5281/zenodo.25268482}). The software is distributed under the MIT license; reuse of underlying input datasets is subject to their respective terms. The five open model instances (commit pins in the computational reproducibility records) are available in the UBC-FRESH GitHub organization (femic-tsa08-instance, femic-tsa16-instance, femic-tsa24-instance, femic-tsa40-instance and femic-tsa41-instance), with data mirrored on the Arbutus S3 object store. 
+The data and code supporting this study are available in the UBC-FRESH fresh-yan repository (\url{https://github.com/UBC-FRESH/fresh-yan}), which contains the model inputs, the generated model records, and the analysis scripts; the original campaign release v0.1.3 is archived on Zenodo \citep{freshyan2026v013} (\url{https://doi.org/10.5281/zenodo.23518081}). The added near-optimality, replay and audit records are archived in release \texttt{v0.2.0-rc1} on Zenodo \citep{freshyan2026v020rc1} (\url{https://doi.org/10.5281/zenodo.25268482}). The software is distributed under the MIT license; reuse of underlying input datasets is subject to their respective terms. The five open model instances (commit pins in the computational reproducibility records) are available in the UBC-FRESH GitHub organization (femic-tsa08-instance, femic-tsa16-instance, femic-tsa24-instance, femic-tsa40-instance and femic-tsa41-instance), with data mirrored on the Arbutus S3 object store. 
 
 \end{linenumbers}
 %% If you have bibdatabase file and want bibtex to generate the
