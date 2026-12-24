@@ -1,13 +1,18 @@
 # CJFR submission candidate
 
-Root manuscript.tex and reference.bib are the canonical manuscript sources. This editorial pass has not changed main or live Overleaf.
+`manuscript.tex` and `reference.bib` are the canonical scientific sources, with the three editable figure sources included by the manuscript. Use the complete non-anonymized manuscript and the cover-letter waiver of anonymity.
 
-## Verified on 2026-12-17
+## Author and contribution review — 2026-12-24
 
-- Both Zenodo records are public: 10.5281/zenodo.23518081 and 10.5281/zenodo.25268482. Formal references use observed metadata. The latter archive exposes a 117.5 MB ZIP, MIT software license and v0.2.0-rc1 tag.
-- Local build of these canonical sources with all figure blobs hash-checked against GitHub: 48 letter-sized pages, 43 references, 10 figures, 3 tables, no unresolved citations or references or oversized float warning. Abstract starts on numbered page 2; main text is double-spaced with continuous line numbers. Corresponding author email is from Gregory Paradis's 2026 Forest Science article. Scientific numbers and figures are unchanged.
-- CSP's Submission Process (https://cdnsciencepub.com/authors-and-reviewers/submission-process#prepare-double-anon; supplied PDF pp. 3–4) confirms double-anonymous review for CJFR, two documents when anonymity is retained, and a cover-letter waiver option. The obsolete reviewer.tex and title-page.tex drafts have been removed; the root manuscript is the only canonical source. Do not use the old cover-letter draft's description of a blinded manuscript; finalize the letter privately before submission.
+- Byline and PDF metadata: Gregory Paradis (corresponding author), Kathleen Coupland. The CRediT statement reflects the roles confirmed for the present study; confirm both authors’ substantive contributions and approval before submission.
+- Cite Yan (2025), MSc thesis, University of British Columbia (10.14288/1.0449036), as the antecedent study. The Introduction and Methods distinguish the conceptual and methodological starting point from the newly implemented and executed five-landscape research reported here.
+- Acknowledge Elaheh Ghasemi and Salar Ghotb for contributions to preliminary manuscript drafts. Confirm express permission from both before submission.
+- No numerical results from the thesis are reported as results of this study. The computational design, data, simulations, figures and numerical results of the current Overleaf manuscript are retained without change in the authorship revision.
+- The cover letter identifies the two authors, distinguishes the present study from antecedent research and implements the elected waiver of anonymity. Confirm the declarations before sending.
 
-## Remaining decisions
+## Research archives and submission checks
 
-Confirm author details, roles, funding, competing interests and AI disclosures; title and conditional inference; all authors' approval; confirm that the manuscript is not under consideration elsewhere. Obtain Figure 2's actual basemap credit from its author. Figures 7 and 8 are dense, with small labels/overlaid legend; originals are vector files. Finalize the cover letter privately and merge the approved PR before synchronizing Overleaf. No new computational campaign is proposed for this conditional sensitivity study; curve-approximation error has not been propagated through optimization.
+- Both Zenodo records were verified public on 2026-12-17: 10.5281/zenodo.23518081 and 10.5281/zenodo.25268482. The latter archive exposes a 117.5 MB ZIP, MIT software license and v0.2.0-rc1 tag.
+- Confirm author details, roles, funding, competing interests and AI disclosures, all authors' approval, acknowledgement permissions and that the manuscript is not under consideration elsewhere.
+- Confirm the final figure map attribution and check all captions and references after compiling the exact candidate. No new computational campaign is proposed for this conditional sensitivity study; curve-approximation error has not been propagated through optimization.
+- Submit only after obtaining final approval of the manuscript and cover letter.
