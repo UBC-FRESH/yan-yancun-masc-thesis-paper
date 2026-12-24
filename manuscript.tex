@@ -44,7 +44,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage{url} 
 \usepackage{hyperref}
-\hypersetup{hidelinks,pdfauthor={Gregory Paradis; Kathleen Coupland; Elaheh Ghasemi; Salar Ghotb; Walter Yan}}
+\hypersetup{hidelinks,pdfauthor={Gregory Paradis; Kathleen Coupland}}
 \usepackage{xurl}
 %% The lineno packages adds line numbers. Start line numbering with
 %% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
@@ -58,6 +58,8 @@
 %% allows for merging of vertical cells in tables
 \usepackage{multirow}
 \usepackage{array}
+\usepackage{xcolor}
+\setcitestyle{aysep={ }}
 
 \journal{Canadian Journal of Forest Research}
 
@@ -123,9 +125,6 @@
             country={Canada}}
 
 \author[inst1]{Kathleen Coupland}
-\author[inst1]{Elaheh Ghasemi}
-\author[inst1]{Salar Ghotb}
-\author[inst1]{Walter Yan}
 
 %%\affiliation[inst2]{organization={Department Two},%Department and Organization
 %%            addressline={Address Two}, 
@@ -135,7 +134,7 @@
 %%            country={Country Two}}
 
 \begin{abstract}
-We examine how harvested wood product (HWP) assumptions affect harvest levels minimizing cumulative modelled net CO$_2$-equivalent emissions over 200 years. We solve 25,000 linear programs across five timber supply areas in British Columbia, varying solid-wood half-lives (1--200 years) and displacement factors (0--2.4 tonnes carbon equivalent per tonne product carbon), and conduct 270 additional solves at 30 parameter combinations. At a 100-year half-life, displacement transition midpoints vary from 0.95 to 1.61 across landscapes. Contrasting Canadian end-use assumptions yield non-overlapping model-optimal harvest ranges. Median near-optimal interval widths are 5.1\%, 17.1\% and 36.6\% of the volume-maximizing reference at objective tolerances of 0.1\%, 1\% and 5\% of the absolute optimum, respectively. Low- and high-displacement intervals are disjoint in all ten landscape--half-life combinations at 1\%, but overlap in eight at 5\%. Harvested-landscape replay reveals carbon-curve discrepancies material relative to tight objective tolerances. Within this model, HWP assumptions shift optimal harvest levels, while multiple harvest levels can deliver similar modelled carbon performance. Neither exact optima nor narrow tolerances establish precise real-world harvest prescriptions.
+The lifetime and material substitution potential of harvested wood products influence the carbon consequences of timber harvesting. We examined solid-wood product half-lives (1--200 years) and displacement factors (0--2.4 tonnes carbon equivalent per tonne product carbon) that affect harvest levels minimizing cumulative net CO$_2$-equivalent emissions over 200 years on the modelled timber harvesting land base of five timber supply areas in British Columbia. We optimized 25,000 scenarios and examined near-optimal harvest levels for 30 parameter combinations. At a 100-year half-life, midpoint displacement factors ranged from 0.95 to 1.61 tonnes carbon equivalent per tonne product carbon. Contrasting Canadian end-use assumptions yielded non-overlapping optimal harvest ranges. Allowing net emissions to increase by 0.1\%, 1\% and 5\% of the magnitude of minimum net emissions yielded median harvest interval widths of 5.1\%, 17.1\% and 36.6\% of maximum feasible harvest, respectively. The intervals at displacement factors of 0.5 and 2.2 were disjoint at 1\% but overlapped in eight of ten landscape--half-life combinations at 5\%. Carbon stock discrepancies between direct simulations and yield curves were substantial relative to small emissions allowances. Forest climate strategies should consider product lifetime, material substitution, near-optimal harvesting alternatives and uncertainty in forest carbon estimates.
 \end{abstract}
 
 %%Graphical abstract
@@ -169,10 +168,10 @@ Forest management \sep Climate change mitigation \sep Carbon management \sep Har
    \acro{TSA}{timber supply area}
    \acro{THLB}{timber harvesting land base}
    \acro{NTHLB}{non-timber harvesting land base}
-   \acro{BEC}{biogeoclimatic zone}
+   \acro{BEC}{Biogeoclimatic Ecosystem Classification}
    \acro{AU}{analysis unit}
    \acro{VDYP}{Variable Density Yield Projection}
-   \acro{TIPSY}{Table Interpolation Program for Stand Yield}
+   \acro{TIPSY}{Table Interpolation Program for Stand Yields}
    \acro{SBS}{Sub-Boreal Spruce}
    \acro{ESSF}{Engelmann Spruce-Subalpine Fir}
    \acro{BAFA}{ Boreal Alpine}
@@ -183,7 +182,7 @@ Forest management \sep Climate change mitigation \sep Carbon management \sep Har
    \acro{MS}{Mountain Hemlock}
    \acro{IMA}{Interior Mountain-Alpine}
    \acro{LCA}{life-cycle assessment}
-   \acro{VRI}{Vegetation Resource Inventory}
+   \acro{VRI}{Vegetation Resources Inventory}
 
 \end{acronym}
 
@@ -192,119 +191,111 @@ Forest management \sep Climate change mitigation \sep Carbon management \sep Har
 %% main text
 \section{Introduction}
 \label{sec:introduction}
-Forest management affects atmospheric carbon through changes in forest ecosystem stocks, harvested wood products and interactions with other sectors \citep{Nabuurs2007Forestry,hurteau2021role}. Global forests have historically removed a substantial share of fossil-fuel carbon emissions \citep{pan2011large}. Forest carbon is stored in above- and below-ground biomass, \ac{DOM} and soils. Quantifying changes in these pools and carbon transfers to harvested wood products provides a foundation for assessing alternative forest management strategies.
+Forest management influences atmospheric carbon through changes in forest ecosystem stocks, carbon stored in harvested wood products (HWPs) and interactions with other sectors \citep{Nabuurs2007Forestry,hurteau2021role}. Global forests have historically removed a substantial share of fossil-fuel carbon emissions \citep{pan2011large}. Quantifying changes in biomass and \ac{DOM}, including soil carbon, and transfers to harvested wood products is fundamental to assessing the carbon consequences of alternative forest management strategies.
 
 \subsection{Forest management and harvested wood products}
 
 Product carbon storage depends on use and end-of-life management \citep{skog1998carbon}; HWP pools are included in international greenhouse gas accounting guidelines \citep{hiraishi20142013}. Wood can also substitute for emissions-intensive materials or fuels \citep{geng2017review}. The resulting climate effects depend on product lifetimes and the counterfactual materials or energy displaced.
 
-Strategic forest management models integrate resource inventories, forest development and management objectives across space and time \citep{gunn2007models,martin2013optimization}. Linking such models to forest and product carbon accounting enables optimization of harvest schedules for carbon performance rather than only retrospective evaluation.
+Strategic forest management models integrate resource inventories, forest development and management objectives across space and time \citep{gunn2007models,martin2013optimization}. Linking these models to forest and product carbon accounting enables the selection of harvest schedules to minimize net emissions while meeting other forest management objectives.
 
-Early forest planning models incorporated carbon indicators using conversion factors and simplified ecosystem pools \citep{meng2003combining,bourque2007optimizing}. Subsequent approaches integrated CBM-derived carbon yield curves into estate optimization \citep{hennigar2008novel,neilson2008optimal}. Importantly, \citet{hennigar2008novel} optimized ecosystem and wood-product carbon in a hypothetical New Brunswick forest, including landfill storage and testing alternative product substitution rates and initial age structures. \citet{neilson2008optimal} addressed on- and off-site sequestration under timber supply constraints. Integrated forest--product optimization and substitution sensitivity therefore have established precedents.
+Early forest planning models incorporated carbon indicators using conversion factors and simplified ecosystem pools \citep{meng2003combining,bourque2007optimizing}. Later approaches integrated carbon yield curves derived from the Carbon Budget Model of the Canadian Forest Sector (CBM-CFS3) into forest estate optimization \citep{hennigar2008novel,neilson2008optimal}. For example, \citet{hennigar2008novel} optimized ecosystem and wood-product carbon in a hypothetical New Brunswick forest, including landfill storage, and examined alternative substitution rates and initial age structures. \citet{neilson2008optimal} examined on- and off-site carbon sequestration subject to timber supply constraints.
 
-The unresolved decision question is how strongly optimal harvest levels respond when product decay and displacement are varied jointly across contrasting real landscapes. Related work includes value-chain optimization of product allocation \citep{boiger2025optimizing}, global forest-sector models with market responses \citep{daigneault2022future}, and syntheses of product accounting approaches \citep{lucey2024synthesis}. The direct precursor is the single-landscape TSA 24 framework of \citet{yan2025bcforest}, which coupled ws3 and libCBM and explored half-life and displacement. Here we improve carbon-curve and emission accounting, repeat the parameter experiment across five landscapes, compare decisions under published substitution assumptions, and test how harvest levels vary among near-optimal schedules.
+Product substitution and carbon storage have also been examined in value-chain optimization \citep{boiger2025optimizing}, global forest-sector modelling with market responses \citep{daigneault2022future}, and syntheses of product accounting approaches \citep{lucey2024synthesis}. \citet{yan2025bcforest} investigated the sensitivity of carbon-oriented harvest scheduling to wood product half-life and material substitution in the Prince George timber supply area (TSA 24), coupling forest estate optimization with forest carbon modelling. That thesis provided the conceptual and methodological starting point for the present study. We implement a new computational model with updated forest inventory and timber yield inputs, revised carbon yield curve generation and product carbon accounting, and a common experimental design across five forest landscapes in British Columbia (BC). We extend the analysis to compare harvest responses across landscapes and under published Canadian substitution estimates, and to quantify the range of harvest volumes achievable at nearly equivalent modelled net emissions.
 
-We use climate-optimal harvest level as shorthand for the utilized harvest volume associated with a schedule minimizing undiscounted cumulative modelled net CO$_2$-equivalent emissions, including substitution, over the specified horizon. We ask how the optimum changes with HWP parameters across landscapes, whether contrasting end-use assumptions distinguish harvest regimes, and whether those regimes persist when allowing deterioration in the model objective. This is an experiment in conditional decision sensitivity, not statistical identification of a real-world optimum.
+We address three questions: (1) how do optimal harvest levels vary with solid-wood product half-life and displacement factor across landscapes; (2) how different are optimal harvest levels under contrasting product end-use assumptions; and (3) how much flexibility in harvest volume is available at a modest increase in modelled net emissions? Optimality in this study refers specifically to minimization of undiscounted cumulative net CO$_2$-equivalent emissions over the planning horizon, including emissions avoided through substitution.
 
 \section{Materials and methods}
 \label{sec:methods}
 \subsection{Overview}
 \label{sec: overview} 
-The modelling framework combines the open-source Python forest estate model \ac{ws3} \citep{Paradis_ws3_a_Wood_2025,paradis2026ws3} with libCBM \citep{libcbmpy}, an implementation of \ac{CBM-CFS3} \citep{KURZ2009480}. The estate model simulates forest development and optimizes harvest schedules; libCBM supplies carbon stock and flux yield curves. A product-pool model represents first-order decay and avoided emissions from substitution. The main experiment minimizes cumulative net system emissions; a separate volume-maximizing solution provides the reference harvest level for each landscape.
+The modelling framework combines the open-source forest estate model \ac{ws3} \citep{Paradis_ws3_a_Wood_2025,paradis2026ws3} with libCBM \citep{libcbmpy}, an implementation of CBM-CFS3 \citep{KURZ2009480}. The estate model simulates forest development and optimizes harvest schedules using timber and carbon yield curves. A wood product model represents first-order decay and emissions avoided through material substitution. All numerical results presented here are from the new implementation and experiments described below; no numerical results from the thesis are reused. For each landscape, the maximum feasible harvest volume provides a reference against which emission-minimizing solutions are compared. We assessed the carbon yield curve approximation by comparing ecosystem carbon stock trajectories with direct libCBM simulations, both with and without harvesting.
 
-Figure~\ref{framework} summarizes the workflow: preparation of inventory, timber and carbon yield curves and product parameters; estate optimization and product accounting; and comparison of selected carbon trajectories against direct libCBM simulations. No-harvest and harvested-landscape replays assess the curve approximation separately from internal accounting consistency.
 
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=1\linewidth]{framework.pdf}
-    \caption[The integrated forest carbon management modeling framework.]{The integrated forest carbon management modeling framework}
-    \label{framework}
-\end{figure}
-
-\subsection{Data Preparation}
+\subsection{Data preparation}
 \label{sec:case-study}
-\subsubsection{Area of Interest}
-The study area is the region analyzed by \cite{boisvenue2022managing}: five timber supply areas (\acp{TSA}) spanning the Interior of \ac{BC}, Canada - \ac{TSA} 08, 16, 24 (Prince George), 40 and 41 (Figure \ref{fig: TSA24_AOI}). The five units encompass contrasting forest types and management landscapes of the \ac{BC} Interior; \ac{TSA} 24 alone contains $\approx$ 15\% of the provincial \ac{THLB} \citep{princegeorge2017}. The parameter sensitivity is repeated in every unit so that it is a cross-landscape test rather than a single-case study.
+\subsubsection{Study area}
+The study region comprises the five timber supply areas (TSAs) examined by \citet{boisvenue2022managing}: TSAs 08, 16, 24 (Prince George), 40 and 41 in interior BC (Figure~\ref{fig: TSA24_AOI}). They encompass contrasting forest types and management landscapes. The 2017 timber supply review for TSA 24 reported that it contained approximately 15\% of the provincial \ac{THLB} \citep{princegeorge2017}.
  
  
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.85\linewidth]{TSA_Map.pdf}
-    \caption{The five timber supply areas (TSAs 08, 16, 24, 40 and 41) in interior British Columbia, Canada. Boundaries are from the corresponding FEMIC model instance datasets; map prepared in Esri ArcGIS Pro 3.5.1 using the NAD83 / BC Environment Albers coordinate system (Albers equal-area projection; central meridian $-126^\circ$, standard parallels $50^\circ$ and $58.5^\circ$ N).}
+    \caption{The five timber supply areas (TSAs 08, 16, 24, 40 and 41) in interior British Columbia, Canada. Boundaries are from the provincial timber supply area boundary dataset \citep{bc_fadm_tsa}. The map was prepared in Esri ArcGIS Pro 3.5.1 using the North American Datum of 1983 / British Columbia Environment Albers coordinate system (Albers equal-area projection; central meridian $-126^\circ$, standard parallels $50^\circ$ and $58.5^\circ$ N).}
     \label{fig: TSA24_AOI}
 \end{figure}
-\subsubsection{Forest Inventory Data}
-The five units follow the regional scope of \citet{boisvenue2022managing}, but the present campaign uses the open FEMIC model instances based on the 2025 provincial Vegetation Resource Inventory (VRI) and associated public spatial data. The inventory includes stand area, age, leading species composition, site index, \ac{BEC} and timber-harvesting eligibility. The model stratification and timber yield curves are supplied by the instance repositories listed in the data availability statement; carbon yield curves are compiled for the corresponding development types.
+\subsubsection{Forest inventory data}
+Forest inventory and timber yield inputs for the five TSAs were generated using the Forest Estate Modelling Integration Core (FEMIC), version 0.2.0a1 \citep{paradis2026femic}. They were based on the 2025 provincial Vegetation Resources Inventory (VRI) \citep{bc_vri2025} and associated spatial data. The inventory included stand area, age, leading species composition, site index, \ac{BEC} and timber harvesting eligibility. We retained stands for which the mean value of the archived HectaresBC THLB raster was at least 50\%. Qualifying stands entered the model at their full stand area; all other stands were excluded. The modelled land base thus approximates the THLB and excludes carbon stocks and dynamics in the remainder of each TSA. Stands were grouped into development types with corresponding timber and carbon yield curves. Initial ages were capped at 300 years and assigned to ten-year age classes.
 
-\subsubsection{Yield Curves}
-Timber yield curves for unmanaged and managed stands are supplied by the FEMIC model instances, using \ac{VDYP} and \ac{TIPSY}, respectively. The former represents naturally regenerated stands and the latter managed regeneration. The model assigns a starting curve and a transition curve following harvest. These timber trajectories are also inputs to the carbon curve compilation.
+\subsubsection{Yield curves}
+Timber yield curves were obtained from the FEMIC model inputs, using \ac{VDYP} (version 7) for natural yield trajectories \citep{bc_vdyp2019} and \ac{TIPSY} for managed yield trajectories where available \citep{bc_tipsy2025}. In the five modelled landscapes, harvesting resets stand age to zero while retaining the assigned development type and timber yield curve. Harvested stands can subsequently be harvested again when they reach an operable age. These timber yield curves also provide the growth trajectories for carbon estimation.
 
-Carbon yield curves were created following \citep{neilson2008optimal}, integrating carbon into the \ac{SFMM} alongside the timber yield curves. Forest carbon was modelled with libCBM, the open-source implementation of \ac{CBM-CFS3} \citep{KURZ2009480}, across 21 carbon pools (10 biomass and 11 \ac{DOM}) and 52 carbon fluxes. For each \ac{AU}, a one-hectare stand was simulated on its natural trajectory to the reference curve-compilation harvest age (120 years; area-weighted median harvested ages run 110-125 years across the scenario sets), at which point a clearcut harvest event transferred the carbon pools according to CBM's disturbance matrix (merchantable carbon removed; slash and dead roots transferred to the \ac{DOM} pools), and the stand regrew on its managed yield curve. Repeating the harvest at the rotation age until the \ac{DOM} pools reached their cycle equilibrium, and extracting the post-harvest trajectory, yielded the managed carbon yield curves; the natural curves are the no-management trajectories. The projections were aggregated into biomass, merchantable, \ac{DOM} and ecosystem stock curves and one net emission flux curve. This structure allows for carbon to be integrated in the \ac{SFMM} similar to the integration of timber yield curves. Aggregating the carbon curves and fluxes allowed for computational efficiency and a tractable carbon yield approximation for simulation and optimization. The curves are registered in \ac{ws3} with its default piecewise-linear simplification (relative tolerance $10^{-2}$); the same registered curves are used for both the optimization and the emission reporting, so the carbon accounting remains internally consistent. Additionally, this method leaves space for more detailed or additional carbon pools and fluxes to be added in later studies. 
+Following \citet{neilson2008optimal}, we integrated forest carbon yield curves alongside timber yield curves in the estate model. We used 21 ecosystem carbon pools (10 biomass and 11 DOM) and 52 flux indicators from libCBM. For each development type, we assigned the British Columbia administrative region and the Montane Cordillera ecological region. The carbon model's softwood or hardwood forest type was determined by which group contributed more volume at the culmination of mean annual increment; separate softwood and hardwood timber yield components were retained.
 
-\Ac{DOM} pool initialization in \ac{CBM-CFS3} is known to produce upward-biased initial pools: the initialization procedure applies stand-replacing disturbances at regular intervals equal to the fire return interval rather than the stochastic disturbance regime, which over-accumulates carbon relative to the landscape's carbon-holding capacity \citep{boisvenue2022managing}, and initialization choices are a documented source of variation and systematic error in carbon models \citep{metsaranta2017, oberpriller2021}. As such the post-harvest reset to the initialized state would also inherit this bias. To mitigate this the managed curves in this study are generated by simulating the harvest itself, so that post-harvest carbon states reflect explicit harvest transfers for the reference stand trajectory, rather than an arbitrary reset to its unmanaged initialization; the measured residual difference between first-rotation and steady-state harvest histories varies across the five units (net phantom carbon - the harvested-area-weighted residual - between $-0.2$\% and $+2.3$\% of initial ecosystem carbon; record: \texttt{results/cross-tsa/reset\_residuals\_tsa*.csv}). 
+For each development type, we simulated a one-hectare stand initialized at age one with a history of fire. We specified five clearcut harvests at 120-year intervals (years 120, 240, 360, 480 and 600), followed by 700 years of stand development. At harvest, the CBM-CFS3 disturbance matrix represents merchantable carbon removals and transfers of slash and dead roots to the DOM pools. The carbon trajectory after the fifth clearcut was indexed by stand age, with age zero corresponding to the harvest, to approximate carbon dynamics under repeated-rotation management. We used these curves at the initial stand age and after subsequent harvests. Consequently, initial carbon stocks on the curves incorporate an assumed harvest history rather than the observed disturbance history of each stand. Convergence of all DOM pools was not assumed. The reference harvest age used to construct the carbon curves was not imposed on the optimization; area-weighted median harvest ages in the optimization scenarios ranged from 110 to 125 years.
 
-\subsubsection{HWP Data}
-We assumed 85\% utilization of harvested wood \citep{smyth2020climate}. Utilized fibre was allocated equally to paper and solid wood products, a simplifying scenario informed by provincial log availability and utilization data \citep{ipcc2019refinement,BC_Mill_List_2020}. The carbon content of the harvested wood is taken directly from the libCBM merchantable-carbon yield curves rather than from a separate volume-density conversion, so that the product-pool inflows are consistent with the ecosystem carbon ledger. 
-The reference parameterization uses a two-year half-life for paper and a 30-year half-life for solid wood \citep{eggleston2006ipcc}, a solid-wood displacement factor of 2.2 tC/tC and zero paper substitution \citep{smyth2020climate}. The IPCC default half-lives for paper, panels and sawnwood are 2, 25 and 35 years, respectively \citep{ipcc2019refinement}. End-use-specific values vary substantially: the BC-HWPv1 model assigns in-use pools half-lives of 2--90 years \citep{dymond2012hwp}, and a recent review documents the sensitivity of estimated half-lives to product category and the assumed survival distribution \citep{spearhart2025}. The 433 displacement estimates compiled from 51 studies by \citet{leskinen2018} have a mean of approximately 1.2 tC/tC, with 95\% of values between $-0.7$ and 5.1 tC/tC; most concern construction products. Forest ecosystem carbon impacts were excluded from these factors. Our sensitivity design deliberately extends the solid-wood half-life beyond common defaults and end-use estimates, and brackets central positive displacement estimates rather than their entire reported range. Neither axis is a probability distribution.
+We aggregated the carbon trajectories into biomass, merchantable, DOM and total ecosystem stock curves and an annual net carbon flux curve. For use in ws3 the curves were approximated by piecewise-linear functions with a relative tolerance of $10^{-2}$. The same curves were used to estimate emissions in the optimization and subsequent accounting.
+
+Initialization of dead organic matter pools in CBM-CFS3 can overestimate carbon stocks because stand-replacing disturbances are simulated at regular intervals rather than according to a stochastic disturbance regime \citep{boisvenue2022managing}. Initialization choices are a documented source of variation and systematic error in carbon models \citep{metsaranta2017,oberpriller2021}. The repeated-rotation simulations represent harvest-related transfers between carbon pools but approximate the effects of individual stand histories on DOM. The harvested-area-weighted difference between first-rotation and repeated-rotation post-harvest carbon stocks ranged from $-0.2$\% to $+2.3$\% of initial ecosystem carbon across the five modelled land bases.
+
+\subsubsection{Harvested wood product parameters}
+We assumed that 85\% of harvested merchantable wood was utilized \citep{smyth2020climate}. Utilized wood was allocated equally to paper and solid wood products, a simplifying assumption informed by provincial log availability and utilization data \citep{ipcc2019refinement,BC_Mill_List_2020}. Harvested merchantable carbon was estimated directly from the libCBM merchantable-carbon yield curves, ensuring that product carbon inflows corresponded to removals from forest ecosystem stocks.
+The reference parameters were a two-year half-life for paper and a 30-year half-life for solid wood \citep{eggleston2006ipcc}, a solid-wood displacement factor of 2.2 tonnes carbon equivalent per tonne of solid-wood product carbon (tC/tC) and no substitution credit for paper \citep{smyth2020climate}. The Intergovernmental Panel on Climate Change (IPCC) default half-lives for paper, panels and sawnwood are 2, 25 and 35 years, respectively \citep{ipcc2019refinement}. Product lifetime varies with end use: the British Columbia harvested wood product model assigns half-lives of 2--90 years to in-use product categories \citep{dymond2012hwp}, and estimates are sensitive to both category and the assumed survival distribution \citep{spearhart2025}. The 433 displacement estimates compiled from 51 studies by \citet{leskinen2018} have a mean of approximately 1.2 tC/tC, with 95\% of values between $-0.7$ and 5.1 tC/tC. Most estimates concern construction products and exclude forest ecosystem carbon impacts. We tested solid-wood half-lives beyond the commonly reported values and displacement factors spanning a range of positive estimates to characterize the harvest response, not to represent probability distributions for these parameters.
 
 \subsubsection{Forest estate optimization}
 \label{sec: modeling}
-We used the Model I estate formulation adapted from \citet{paradis2013risk}, with forest inventory, yield curves, actions and stand transitions in ws3.
+We used a Model I forest estate formulation adapted from \citet{paradis2013risk}, representing initial inventory cohorts defined by development type and age class. A prescription specifies a sequence of management actions; the available actions were no harvest and clearcutting, with operable ages of 80--400 years. The optimization allocates the area of each cohort among available prescriptions without determining their spatial location.
 
-The mathematical formulation of the proposed model is presented as follows:
+The linear programming formulation is:
 \begin{align}
 \text{max} & \quad \sum_{i \in Z} \sum_{j \in J_i} c_{ij} x_{ij} \label{eq:1} \\
 \text{s.t.} & \quad \sum_{j \in J_i} x_{ij} = 1, \quad \forall i \in Z \label{eq:2} \\
-& \quad (1 - \epsilon_p) y_{p1} \leq \sum_{i \in Z} \sum_{j \in J_i} \mu_{ijpt} x_{ij} \leq (1 + \epsilon_p) y_{p1}, \quad \forall p \in O', t \in T \label{eq:3} \\
-& \quad v_{ot}^- \leq \sum_{i \in Z} \sum_{j \in J_i} \mu_{ijot} x_{ij} \leq v_{ot}^+, \quad \forall o \in O, t \in T \label{eq:4} \\
+& \quad (1 - \epsilon_p) y_{p1} \leq \sum_{i \in Z} \sum_{j \in J_i} \mu_{ijpt} x_{ij} \leq (1 + \epsilon_p) y_{p1}, \quad \forall p \in O, t \in T \label{eq:3} \\
 & \quad 0 \leq x_{ij} \leq 1, \quad \forall i \in Z, j \in J_i \label{eq:5}
 \end{align}
 where:
 \begin{align*}
-Z &:= \text{set of spatial zones} \\
-J_i &:= \text{set of available prescriptions for zone } i \in Z \\
-O &:= \text{set of forest outputs} \\
-O' &\subseteq O := \text{set of targeted forest outputs} \\
+Z &:= \text{set of initial development-type--age cohorts} \\
+J_i &:= \text{set of available prescriptions for cohort } i \in Z \\
+O &:= \text{set of even-flow outputs} \\
 T &:= \text{set of periods in the planning horizon} \\
-\epsilon_p &:= \text{admissible level of variation on yield of targeted output } p \in O' \\
+\epsilon_p &:= \text{admissible level of variation on yield of targeted output } p \in O \\
 \mu_{ijot} &:= \text{quantity of output } o \in O \text{ produced in period } t \in T \notag \\
-           &\quad \text{by prescription } j \in J_i \text{ in zone } i \in Z \\
-v_{ot}^- &:= \text{lower bound on yield of output } o \in O \text{ in period } t \in T \\
-v_{ot}^+ &:= \text{upper bound on yield of output } o \in O \text{ in period } t \in T \\
-c_{ij} &:= \text{objective function contribution of prescription } j \in J_i \text{ in zone } i \in Z \\
-x_{ij} &:= \text{proportion of zone } i \in Z \text{ on which prescription } j \in J_i \text{ is applied} \\
+           &\quad \text{if prescription } j \in J_i \text{ is applied to all of cohort } i \in Z \\
+c_{ij} &:= \text{objective contribution of prescription } j \in J_i \text{ for cohort } i \in Z \\
+x_{ij} &:= \text{fraction of cohort } i \in Z \text{ assigned to prescription } j \in J_i \\
 y_{p1} &:= \sum_{i \in Z} \sum_{j \in J_i} \mu_{ijp1} x_{ij}, \notag \\
-       &\quad \text{i.e. first-period quantity of targeted output } p \in O'
+       &\quad \text{i.e. first-period quantity of targeted output } p \in O
 \end{align*}
-The prescriptions include no harvest and clearcut harvesting. Equations~\ref{eq:2}--\ref{eq:5} enforce complete land allocation, even flow, output bounds and variable bounds, respectively.
+Equations~\ref{eq:2}, \ref{eq:3} and \ref{eq:5} enforce complete cohort area allocation, even-flow constraints and variable bounds, respectively. The even-flow outputs were harvested area and utilized harvest volume. In the volume-maximizing reference, $c_{ij}$ is the cumulative utilized timber harvest volume associated with prescription $j$ for cohort $i$. In the emission-minimizing scenarios, $c_{ij}$ is the negative of its contribution to cumulative net system emissions (defined below). The negative sign allows the emission-minimizing problem to be posed as a maximization. No additional output bounds were imposed in the main experiments.
 
 \subsubsection{Wood product carbon accounting and objective}
 \label{sec: wood model}
-Let $t=1,\ldots,N$ index the planning periods of length $\Delta t=10$ years, with $t=0$ denoting the initial state. All carbon stocks and inflows below are expressed in tC. The forest ecosystem stock $C_t^{\mathrm{eco}}$ is evaluated on the registered carbon yield curves at the end of period $t$. For products $p\in P=\{\mathrm{solid},\mathrm{paper}\}$, the carbon inflow $I_{p,t}$ and end-of-period stock $C_{p,t}$ are
+Let $t=1,\ldots,N$ index the planning periods of length $\Delta t=10$ years, with $t=0$ denoting the initial state. Carbon stocks and inflows are expressed in tonnes of carbon (tC). The forest ecosystem stock $C_t^{\mathrm{eco}}$ is estimated for the modelled land base from carbon yield curves at the end of period $t$. For products $p\in P=\{\mathrm{solid},\mathrm{paper}\}$, the carbon inflow $I_{p,t}$ and end-of-period stock $C_{p,t}$ are
 \begin{align}
  I_{p,t} &= a_p u M_t, \qquad \sum_{p\in P}a_p=1, \label{eq:9}\\
  C_{p,t} &= 2^{-\Delta t/hl_p} C_{p,t-1}+I_{p,t},\qquad C_{p,0}=0, \label{eq:12}\\
  C_t^{\mathrm{hwp}} &= \sum_{p\in P} C_{p,t}, \label{eq:8}\\
  C_t^{\mathrm{sys}} &= C_t^{\mathrm{eco}}+C_t^{\mathrm{hwp}}. \label{eq:7}
 \end{align}
-Here $M_t$ is the merchantable stem carbon of the harvested stands, $u=0.85$ is the utilization rate, $a_p=0.5$ for each product class, and $hl_p$ is the product half-life in years. The first-order decay survival factor is equivalent to $\exp(-k_p\Delta t)$, where $k_p=\ln(2)/hl_p$ \citep{eggleston2006ipcc}. New inflows are added at the end of the period (no within-period decay of these inflows). The product ledger includes only wood harvested during the experiment; legacy product stocks are excluded.
+Here $M_t$ is the merchantable stem carbon of the harvested stands, $u=0.85$ is the utilization rate, $a_p=0.5$ for each product class in the reference allocation, and $hl_p$ is the product half-life in years. The first-order decay survival factor is equivalent to $\exp(-k_p\Delta t)$, where $k_p=\ln(2)/hl_p$ \citep{eggleston2006ipcc}. Newly harvested wood enters the product pools at the end of each period, with decay commencing in the following period. Carbon in wood products manufactured before the start of the planning horizon is excluded.
 
-The avoided-emissions credit, in tC-equivalent, is proportional to product inflow:
+Avoided emissions (tonnes of carbon equivalent, tC-equivalent) are proportional to product inflow. Under the reference allocation and utilization,
 \begin{align}
  S_t^{\mathrm{hwp}} &= \sum_{p\in P}df_p I_{p,t}, \label{eq:17}\\
  df_{\mathrm{paper}} &=0,\qquad
  S_t^{\mathrm{hwp}}=0.425\,df_{\mathrm{solid}} M_t. \label{eq:18}
 \end{align}
-The displacement factor $df_p$ represents avoided greenhouse gas emissions, expressed in carbon-equivalent units per tonne of carbon in the final product, not per tonne of carbon harvested \citep{leskinen2018,sathreoconnor2010}. One unit of solid-wood displacement factor therefore corresponds to an effective credit of 0.425 tC-equivalent per tC of harvested merchantable carbon under the assumed allocation and utilization.
+The displacement factor $df_p$ represents avoided greenhouse gas emissions, expressed in carbon-equivalent units per tonne of carbon in the final product, not per tonne of carbon harvested \citep{leskinen2018,sathreoconnor2010}. One unit of solid-wood displacement factor therefore corresponds to an effective credit of 0.425 tC-equivalent per tC of harvested merchantable carbon under the reference allocation and utilization (Eq.~\ref{eq:18}).
 
-Net system emissions in period $t$ (tCO$_2$ equivalent), including the substitution credit, are calculated as
+Net system emissions in period $t$ (tonnes of CO$_2$ equivalent (tCO$_2$e)), including the substitution credit, are calculated as
 \begin{align}
  E_t^{\mathrm{sys}} &= \frac{44}{12}\left[
  (C_{t-1}^{\mathrm{eco}}-C_t^{\mathrm{eco}})
  +(C_{t-1}^{\mathrm{hwp}}-C_t^{\mathrm{hwp}})
  -S_t^{\mathrm{hwp}}\right]. \label{eq:15}
 \end{align}
-Positive stock losses contribute positive emissions; an increase in product stock contributes a negative net stock-change term, not negative gross decay emissions. The ecosystem stock difference accounts for changes in the forest pools, including retained residues; merchantable carbon removed but not entering the product pools receives no storage or substitution credit. The 44/12 conversion is applied once: stock changes represent biogenic CO$_2$, and the credit is expressed in CO$_2$-equivalent units consistent with the displacement-factor convention. This is not a comprehensive inventory of all greenhouse gas emissions.
+A loss of ecosystem or product carbon stock contributes positive net emissions; an increase in stock reduces net emissions. The change in ecosystem carbon includes changes in biomass and DOM, including retained harvest residues. Merchantable carbon removed but not transferred to product pools receives neither a storage nor a substitution credit. The factor 44/12 converts biogenic carbon to CO$_2$ and avoided emissions from carbon-equivalent to CO$_2$-equivalent units. These estimates account for changes in the specified carbon stocks and avoided emissions; they do not constitute a separate comprehensive life-cycle inventory of harvesting, manufacturing, transport, disposal and non-CO$_2$ greenhouse gas emissions.
 
 The optimization minimizes undiscounted cumulative modelled net system emissions:
 \begin{align}
@@ -313,28 +304,33 @@ The optimization minimizes undiscounted cumulative modelled net system emissions
  \left[C_0^{\mathrm{sys}}-C_N^{\mathrm{sys}}
  -\sum_{t=1}^{N}S_t^{\mathrm{hwp}}\right]. \label{eq:14}
 \end{align}
-With fixed initial carbon, this is equivalent to maximizing terminal system carbon plus cumulative substitution. Both the carbon stocks and inflows are additive across prescriptions and the product recurrence is linear for fixed parameters, so these terms enter the Model I objective as linear coefficients (Eq.~\ref{eq:1}, with the negative emission coefficient for maximization). The accounting identity holds exactly for the registered curves; it does not imply that these curves exactly reproduce physical carbon dynamics. The objective does not weight the timing of emissions independently of terminal stocks and cumulative substitution, and is not a direct measure of radiative forcing or temperature change.
+With initial system carbon fixed, minimizing cumulative net emissions is equivalent to maximizing the sum of terminal system carbon and cumulative avoided emissions. Carbon stocks and inflows are additive across prescriptions and the product stock recurrence is linear for fixed HWP parameters; the objective therefore retains the linear structure of Eq.~\ref{eq:1}. The timing of emissions is not valued independently of terminal stocks and cumulative substitution. This objective is not a direct measure of radiative forcing or temperature change.
 
-\subsection{Model Execution}
+\subsection{Model experiments}
 \label{sec: Model Execution}
-The simulations and optimizations use a 200-year horizon (model base year 2020), divided into 20 ten-year periods. The even-flow constraints on harvest area and utilized harvest volume use a 5\% band relative to the first-period output (Eq.~\ref{eq:3}). Harvest volume denotes merchantable volume multiplied by the utilization rate of 0.85 throughout the study. The baseline and sensitivity optimizations were run with HiGHS, using ws3 1.1.0a5 and libCBM 2.10.2, as recorded in the archived campaign outputs.
+The 2025 forest inventory represents the initial forest state. The 200-year planning horizon extends from 2025 to 2225, divided into 20 ten-year periods. Harvested area and utilized harvest volume in each period were constrained to within 5\% of their respective first-period values (Eq.~\ref{eq:3}). Unless otherwise stated, harvest volume refers to merchantable volume multiplied by the utilization rate of 0.85. We used ws3 version 1.1.0a5, libCBM version 2.10.2 and the HiGHS linear programming solver \citep{huangfu2018highs}.
 
-\subsubsection{Carbon Stocks}
-We compared no-harvest trajectories and replayed the volume-maximizing schedules for all five units in libCBM using explicit, age-bounded harvest events. For TSA 24 we additionally replayed the low- and high-displacement schedules at a 100-year solid-wood half-life ($df=0.5,2.2$). We checked area and harvest-event ledgers, compared carbon stocks at period ends, and used single-stand and cohort diagnostics to distinguish curve registration, carbon-state history and simplification effects. These are model-to-model comparisons, not independent field validation.
+\subsubsection{Comparison of carbon yield curves with direct simulation}
+For each TSA, we simulated carbon stocks in libCBM for the no-harvest and volume-maximizing schedules. In the direct simulations, the initial forest inventory retained stand age and area for each development type; carbon pools were initialized using libCBM's spin-up procedure, with fire as the historical disturbance and fire or clearcut as the most recent disturbance according to the inventory's categorization. Harvest events matched the optimal schedules, with the corresponding stand ages and harvested areas. For TSA 24, we also simulated emission-minimizing schedules at a 100-year solid-wood half-life and displacement factors of 0.5 and 2.2 tC/tC. For stock comparisons, we calculated the absolute stock difference as a percentage of the direct libCBM estimate in each period and averaged those percentages over the 20 periods. Annual net flux differences were summarized as mean absolute differences at ten-year sample times. We also examined stock differences at the stand and cohort levels to assess the effects of stand age assignment, carbon stock history and curve approximation. These comparisons assess how well the carbon yield curves reproduce libCBM estimates; they are not validation against field observations.
 
-\subsubsection{Half-life and Displacement Sensitivity Analysis}
-To assess how the optimal harvest level responds to \acp{HWP} parameters, each management unit is re-optimized on a full grid of half-lives and displacement factors: solid-wood half-lives from 1 to 200 years (200 integer values) crossed with displacement factors from 0 to 2.4 tC/tC in 0.1 steps (25 values) - 5,000 emission-minimizing scenarios per unit and 25,000 in total. The reference parameterization (30-year solid-wood half-life, 2.2 tC/tC) is one of the 5,000 cells. Paper half-life (2 years) and the 50/50 paper--solid allocation are held at their reference values, and substitution applies to the solid-wood inflow only (Eqs. \ref{eq:17} and \ref{eq:18}). Each scenario is a landscape-level linear program that maximizes negative net system emissions under the same 5\% even-flow constraints. Harvest levels are expressed as fractions of the corresponding unit's volume-maximizing base scenario. At each half-life, let $r(d)$ be this fraction at displacement factor $d$, and let $r_{\min}$ and $r_{\max}$ be its extrema over the tested displacement axis. We define $\mathrm{df}_{q}$ as the first crossing of $r_{\min}+q(r_{\max}-r_{\min})$, interpolated linearly between adjacent grid points, for $q=0.1,0.5,0.9$. These descriptive transition metrics are conditional on the tested axis, not thresholds for attaining a fixed fraction of the volume-maximizing solution. 
+\subsubsection{Sensitivity to product half-life and displacement factor}
+We varied solid-wood half-life from 1 to 200 years in one-year increments and displacement factor from 0 to 2.4 tC/tC in increments of 0.1 tC/tC. For each of the 5,000 parameter combinations in each TSA (25,000 combinations in total), we determined the harvest schedule minimizing cumulative net emissions under the same 5\% even-flow constraints. The reference HWP parameters (30-year solid-wood half-life and displacement factor of 2.2 tC/tC) are included in this analysis. Paper half-life (2 years), wood allocation (50\% paper and 50\% solid wood) and the absence of a substitution credit for paper were held constant (Eqs.~\ref{eq:17} and \ref{eq:18}).
+
+Harvest volume is expressed as a fraction of the maximum feasible harvest volume for the respective TSA. For a given half-life, let $r(d)$ be the fraction at displacement factor $d$, and $r_{\min}$ and $r_{\max}$ its minimum and maximum over the tested displacement factors. We define $\mathrm{df}_{q}$ as the first crossing of $r_{\min}+q(r_{\max}-r_{\min})$, interpolated linearly between adjacent displacement factors, for $q=0.1,0.5,0.9$. These describe the onset, midpoint and extent of the increase in harvest with displacement factor relative to the response observed over the tested range. Across the five landscapes we calculated descriptive Spearman rank correlations between the response midpoint and modelled land-base area, initial ecosystem carbon, the proportion of stands younger than 50 years and initial carbon density. We examined the midpoint at the 100-year half-life and the median midpoint across half-lives of 50--200 years.
 \subsubsection{Near-optimal harvest analysis}
-We evaluated 30 combinations (five TSAs, solid-wood half-lives of 30 and 100 years, and displacement factors of 0.5, 2.2 and each corresponding $\mathrm{df}_{0.5}$ rounded to the nearest grid point). Let $f(x)$ denote cumulative net system emissions (Eq.~\ref{eq:14}) and $f^*=\min_x f(x)$ under the original feasible set. After reproducing each baseline optimum, we minimized and maximized total utilized harvest over the same feasible set with the additional constraint $f(x)\leq f^*+\delta$, using $\delta=\epsilon |f^*|$ for $\epsilon=0.001,0.01,0.05$ and a numerical slack of $10^{-5}$ tCO$_2$-equivalent for the exact-optimal case. This required 30 baseline and 240 constrained LP solves. We express interval widths relative to the volume-maximizing reference and report $\delta$ relative to initial ecosystem carbon (converted to CO$_2$ units) and to the improvement over no harvest when distinguishable from numerical error. The latter denominator is zero for a no-harvest optimum. These are conditional objective tolerances, not estimates of climate uncertainty.
+For each of the five TSAs, we selected solid-wood half-lives of 30 and 100 years and three displacement factors: 0.5, 2.2 and the corresponding $\mathrm{df}_{0.5}$ rounded to the nearest tested displacement factor (30 combinations in total). Let $f(x)$ denote cumulative net system emissions (Eq.~\ref{eq:14}), and $f^*=\min_x f(x)$ the minimum over the feasible schedules. To quantify the range of harvest levels achievable at similar emissions, we minimized and maximized total utilized harvest volume by setting the Model I objective coefficients to the negative and positive cumulative utilized harvest volumes, respectively, subject to the original constraints and an additional constraint $f(x)\leq f^*+\delta$. We used $\delta=\epsilon |f^*|$ for $\epsilon=0.001,0.01,0.05$; for the exact optimum we allowed a numerical tolerance of $10^{-5}$ tCO$_2$-equivalent. The analysis included 30 emission-minimizing solutions and 240 additional harvest extrema. We expressed harvest interval widths relative to the maximum feasible harvest volume. For context, we also expressed $\delta$ relative to initial ecosystem carbon (in CO$_2$ units) and, where positive and numerically distinguishable, to the reduction in emissions compared with no harvest. These allowed increases in emissions are not estimates of uncertainty in carbon projections.
 
-\subsubsection{AI-assisted research}
-OpenCode (DeepSeek V4.1 Flash, as recorded in the project) assisted with software development, testing and analysis; ChatGPT (GPT-6.2 for the final revision and audit) assisted with code review, literature screening, numerical checks, experiment planning and interpretation. Numerical results were generated by the tracked modelling pipeline, not by generative AI. The reproducibility records and checks are available with the code. The authors are responsible for verifying all outputs.
+\subsubsection{Additional sensitivity analysis}
+To examine sensitivity to assumptions other than displacement factor and half-life, we evaluated three displacement factors (0.5, 1.0 and 2.0 tC/tC) at a 100-year solid-wood half-life in TSA 24. We compared the reference configuration with five alternatives, changing one assumption at a time: removal of both even-flow constraints, a 15\% even-flow band instead of 5\%, allocation of all utilized wood to solid products, a 150-year planning horizon, and a 250-year planning horizon. This analysis comprised 18 emission-minimizing scenarios.
+
+\subsubsection{Artificial intelligence-assisted research}
+OpenCode (DeepSeek V4.1 Flash) assisted with software development, testing and analysis. ChatGPT (GPT-6.2) assisted with code review, literature screening, numerical checks, experiment planning and interpretation. Numerical results were obtained from the forest estate and carbon models described above. The authors are responsible for verifying the outputs.
 % Confirm all actual AI tools/model versions and specific roles with authors before submission.
 
 \section{Results}
 \label{sec:results}
-\subsection{Forest Inventory}
-Each \ac{TSA} is represented by an open model instance built from the 2025 provincial forest inventory (VRI, VDYP7/TIPSY yield curves and Woodstock/ws3 sections) and harvesting is restricted to the timber-harvesting land base (stands with a mean \ac{THLB} raster signal $\geq$ 50\%); initial stand ages are capped at 300 years and snapped to 10-year classes, and harvested stands regenerate to age 0, so the instances are multi-rotation. Table \ref{tab:units} summarizes the five instances: timber harvesting land base (0.73--3.31 million ha), development types (27-49), initial ecosystem carbon (161-703 MtC) and the volume-maximizing base-scenario harvest (0.28-1.41 billion m$^3$ over the 200-year horizon). Figures \ref{fig: age_structure} and \ref{fig: species_structure} summarize the age structure and leading-species composition of the five \acp{TSA} model instances.
+\subsection{Forest inventory}
+Across the five TSAs, the modelled land-base area ranged from 0.73 to 3.31 million ha, the number of development types from 27 to 49, and initial ecosystem carbon from 161 to 703 million tonnes of carbon (MtC; Table~\ref{tab:units}). Figure~\ref{fig: age_structure} shows the age structure and Table~\ref{tab: species_structure} the leading-species composition of the retained forest stands.
 
 
 \begin{table}[htbp]
@@ -342,44 +338,63 @@ Each \ac{TSA} is represented by an open model instance built from the 2025 provi
     \small
     \resizebox{\textwidth}{!}{%
     \begin{tabular}{lrrrrrrr}
-        \multicolumn{3}{c}{} & Base scenario & \multicolumn{4}{c}{Transition} \\
-        \cline{4-5} \cline{6-8}
-        Unit & THLB (ha) & Dev. types & Initial C (MtC) & Harvest ($10^9$ m$^3$) & df50 & Max (frac.) & Zero cells \\
+        \multicolumn{4}{c}{} & Reference & \multicolumn{3}{c}{Harvest response} \\
+        \cline{5-5} \cline{6-8}
+        TSA & Modelled area (ha) & Dev. types & Initial C (MtC) & Harvest ($10^9$ m$^3$) & $\mathrm{df}_{0.5}$ & Max (frac.) & Zero-harvest optima (n) \\
         \hline \hline
-        TSA 08 & 1,400,549 & 32 & 354 & 0.58 & 0.95 & 0.78 & 0 \\
+        TSA 08 & 1,400,549 & 32 & 354 & 0.59 & 0.95 & 0.78 & 0 \\
         TSA 16 & 1,513,346 & 49 & 297 & 0.47 & 1.56 & 0.57 & 1,446 \\
         TSA 24 & 3,314,847 & 27 & 703 & 1.41 & 1.61 & 0.76 & 0 \\
         TSA 40 & 1,015,126 & 30 & 223 & 0.42 & 1.35 & 0.73 & 0 \\
         TSA 41 & 731,150 & 38 & 161 & 0.28 & 1.54 & 0.69 & 0 \\
         \hline \hline
     \end{tabular}}
-    \caption{The five management units: timber harvesting land base (THLB) and development types of the model instances; initial ecosystem carbon (model period-0 inventory; record: \texttt{results/cross-tsa/five\_tsa\_attributes.csv}); the volume-maximizing base scenario (200-year total); and the emission-minimizing transition characterization (df50 = displacement factor at the mid-point of the transition at a 100-year half-life; Max = grid maximum as a fraction of the base scenario; Zero cells = number of the 5,000 scenarios with a zero-harvest optimum).}
+    \caption{Characteristics of the modelled land bases in five timber supply areas (TSAs) and optimal harvest responses to wood product parameters. Modelled area = full area of stands meeting the timber harvesting land base raster threshold; Dev. types = number of development types; initial C = initial ecosystem carbon (million tonnes of carbon, MtC); reference harvest = maximum feasible utilized harvest over 200 years; $\mathrm{df}_{0.5}$ = displacement factor at the midpoint of the harvest response at a 100-year solid-wood half-life (tonnes carbon equivalent per tonne product carbon); Max = maximum emission-minimizing harvest as a fraction of reference harvest; zero-harvest optima = number of parameter combinations with a zero-harvest optimum (out of 5,000 per TSA).}
     \label{tab:units}
 \end{table}
 \begin{figure}[H]
     \centering
-    \includegraphics[width=1\linewidth]{five_unit_age.pdf}
-    \caption{Age structure of the five model instances: area by age class as a percentage of each unit's harvested land base.}
+    \input{age_structure}
+    \caption{Initial age distribution of the modelled land base in each timber supply area (TSA), as a percentage of area in each ten-year modelled age class (ages capped at 300 years). All panels use the same axis scales.}
     \label{fig: age_structure}
 \end{figure}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1\linewidth]{five_unit_species.pdf}
-    \caption{Leading-species composition of the five model instances: area by leading species (the first-listed species of each mixed stratum) as a percentage of each unit's harvested landbase. Codes: PL lodgepole pine, SX hybrid spruce, SW white spruce, SB black spruce, SE Engelmann spruce, S spruce (unspecified), BL subalpine fir, AT trembling aspen, FD Douglas-fir, EP paper birch, AC black cottonwood.}
-    \label{fig: species_structure}
-\end{figure}
-The age structures differ substantially across units: the share of the landbase younger than 50 years ranges from 7\% (TSA 08) to 41\% (TSA 24), and the share older than 150 years ranges from 12\% (TSA 40) to 33\% (TSA 16). All units except TSA 08 have broadly bimodal distributions, with relatively little area in the 60--80-year age classes. Species composition separates into two groups. Trembling aspen (\emph{Populus tremuloides}), lodgepole pine (\emph{Pinus contorta}) and white spruce (\emph{Picea glauca}) dominate TSAs 08, 40 and 41; hybrid spruce (\emph{Picea} spp.), lodgepole pine and subalpine fir (\emph{Abies lasiocarpa}) dominate TSAs 16 and 24.
-
-\subsection{Volume-maximizing reference}
-The volume-maximizing base scenarios produce between $0.28\times10^9$ and $1.41\times10^9$ m$^3$ of utilized harvest over 200 years (Table~\ref{tab:units}). For TSA 24, harvest area ranges from 326,000 to 361,000 ha per decade and utilized volume from $6.73\times10^7$ to $7.44\times10^7$ m$^3$ per decade. Growing stock declines from $3.65\times10^8$ to $1.95\times10^8$ m$^3$ over the reported series.
-
-\subsection{Carbon Stocks}
-\subsubsection{No Harvest}
-In the no-harvest scenario all management units are left to grow: Table \ref{tab:No harvest emissions} compares the first- and final-period carbon stocks of the two implementations for \ac{TSA} 24, and Figure \ref{fig: nh_stock} traces them over the planning horizon. The curve-based model and the reference libCBM simulation agree closely on carbon stocks - period-mean absolute differences for TSA 24 of 0.75\% (ecosystem), 0.49\% (biomass) and 0.98\% (\ac{DOM}), and across the five units of 0.4-3.1\%, 0.2-0.5\% and 0.6-5.4\% respectively - with convergence by the final period (biomass within 1\% in every unit, ecosystem and \ac{DOM} within 1\% in four of five units; \ac{TSA} 08, the unit with the largest residual, within 3.1\% and 4.0\%). In both implementations the \ac{DOM} stock grows slowly across the horizon while biomass rises quickly for the first decades and then flattens; the same accumulation pattern appears in every unit.
 \begin{table}[htbp]
     \centering
+    \small
+    \begin{tabular}{lrrrrr}
+    \hline
+    Leading species & TSA 08 & TSA 16 & TSA 24 & TSA 40 & TSA 41 \\
+    \hline
+    Trembling aspen & 43.0 & 6.3 & 6.5 & 33.9 & 35.2 \\
+    Lodgepole pine & 24.0 & 30.0 & 33.3 & 24.1 & 20.5 \\
+    White spruce & 23.5 & 4.7 & 0.0 & 19.7 & 17.0 \\
+    Spruce (unspecified) & 6.1 & 0.0 & 0.0 & 0.0 & 0.0 \\
+    Black spruce & 2.7 & 0.7 & 0.0 & 8.5 & 3.9 \\
+    Paper birch & 0.7 & 0.0 & 0.0 & 0.0 & 0.0 \\
+    Hybrid spruce & 0.0 & 38.4 & 40.9 & 13.7 & 0.9 \\
+    Subalpine fir & 0.0 & 20.1 & 12.2 & 0.0 & 6.5 \\
+    Engelmann spruce & 0.0 & 0.0 & 4.9 & 0.0 & 12.4 \\
+    Douglas-fir & 0.0 & 0.0 & 2.3 & 0.0 & 0.0 \\
+    Black cottonwood & 0.0 & 0.0 & 0.0 & 0.0 & 3.7 \\
+    \hline
+    \end{tabular}
+    \caption{Leading-species composition of the modelled land base in each timber supply area (TSA), as a percentage of the total modelled area. The leading species is the first-listed species in each inventory stratum. Percentages are rounded independently.}
+    \label{tab: species_structure}
+\end{table}
+The age structures differ substantially across units: the share of the modelled land base younger than 50 years ranges from 7\% (TSA 08) to 41\% (TSA 24), and the share older than 150 years ranges from 12\% (TSA 40) to 32.5\% (TSA 16). All units except TSA 08 have broadly bimodal distributions, with relatively little area in the 60--80-year age classes. Species composition separates into two groups. Trembling aspen (\emph{Populus tremuloides} Michx.), lodgepole pine (\emph{Pinus contorta} Douglas ex Loudon) and white spruce (\emph{Picea glauca} (Moench) Voss) dominate TSAs 08, 40 and 41; hybrid spruce (\emph{Picea} spp.), lodgepole pine and subalpine fir (\emph{Abies lasiocarpa} (Hook.) Nutt.) dominate TSAs 16 and 24.
+
+\subsection{Volume-maximizing reference}
+The maximum feasible utilized harvest over 200 years ranged from $0.28\times10^9$ to $1.41\times10^9$ m$^3$ among TSAs (Table~\ref{tab:units}). In TSA 24, the area harvested per decade ranged from 326,000 to 361,000 ha and the associated utilized volume from $6.73\times10^7$ to $7.44\times10^7$ m$^3$. Growing stock on the modelled land base declined from $3.65\times10^8$ m$^3$ in period 1 to $1.95\times10^8$ m$^3$ in period 20.
+
+\subsection{Forest carbon stocks and fluxes}
+\subsubsection{No harvest}
+Under no harvest, carbon stock estimates from the yield curves closely agreed with direct libCBM simulations (Table~\ref{tab:No harvest emissions}; Figure~\ref{fig: nh_stock}). In TSA 24, mean absolute percentage differences across periods were 0.75\% for ecosystem carbon, 0.49\% for biomass and 0.98\% for DOM. Across the five TSAs, these differences ranged from 0.4 to 3.1\%, 0.2 to 0.5\% and 0.6 to 5.4\%, respectively. By the end of the planning horizon, biomass estimates differed by at most 1\% in all TSAs; ecosystem and DOM estimates differed by at most 1\% in four TSAs and by 3.1\% and 4.0\%, respectively, in TSA 08. In all five landscapes, both methods projected a gradual increase in DOM carbon, with biomass carbon increasing rapidly during the first decades before levelling off.
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
     \begin{tabular}{cccc>{\centering\arraybackslash}p{0.2\linewidth}}
-         Carbon Stock $tC$&&   ws3&libcbm &Average difference (\%)\\
+         Carbon stock (tC)&& ws3 & libCBM & Mean absolute percentage difference (\%)\\
          \hline \hline
          \multirow{2}{*}{Total Ecosystem}&Period 1& 
      $0.711 \times 10^{9}$&$0.706 \times 10^{9}$ & \multirow{2}{*}{0.75}\\
@@ -392,62 +407,66 @@ In the no-harvest scenario all management units are left to grow: Table \ref{tab
  &Period 20& $0.610 \times 10^{9}$&$0.605 \times 10^{9}$ &\\
  \hline \hline
  \end{tabular}
-    \caption{End-of-period 1 and 20 carbon stocks (tC) and period-mean absolute percentage differences between ws3 and libCBM for ecosystem, biomass and dead organic matter (DOM) stocks under no harvest in timber supply area 24.}
+    \caption{Carbon stocks (tonnes carbon, tC) at the end of ten-year planning periods 1 and 20, and mean absolute percentage differences across all 20 periods relative to direct libCBM simulations, under no harvest on the modelled land base of timber supply area 24. ws3 = Wood Supply Simulation System yield-curve estimates; libCBM = implementation of the Carbon Budget Model of the Canadian Forest Sector; DOM = dead organic matter.}
     \label{tab:No harvest emissions}
 \end{table} 
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=1\linewidth]{no_harvest_stocks.pdf}
-    \caption{Forest ecosystem, biomass and dead organic matter carbon stocks under no harvest over the 200-year horizon in timber supply area (TSA) 24.}
+    \caption{Forest ecosystem, biomass and dead organic matter (DOM) carbon stocks (tonnes of carbon, tC) under no harvest on the modelled land base of timber supply area (TSA) 24. Each planning period is ten years. ws3 = Wood Supply Simulation System yield-curve estimates; libCBM = implementation of the Carbon Budget Model of the Canadian Forest Sector.}
     \label{fig: nh_stock}
 \end{figure}
-Figure~\ref{fig: nh_emissions} compares the sampled annual net ecosystem carbon fluxes, rather than cumulative ten-year stock differences. Direct libCBM annual fluxes are sampled at years $10,20,\ldots,200$ to align with the registered ws3 flux curves at period ends. Net fluxes are small residuals of much larger gross fluxes. TSAs 16, 24 and 40 remain net sinks at all sampled points in both implementations; TSAs 08 and 41 become net sources at some later points, with slight differences in the timing of sign changes. Across the five units, mean absolute paired flux differences range from $1.37\times10^4$ to $1.43\times10^5$ tC per sampled year. Relative differences are sensitive to small denominators near zero; stock trajectories remain the primary validation target.
+Annual net ecosystem carbon fluxes were compared at ten-year intervals (years 10, 20, \ldots, 200), rather than summed across periods (Figure~\ref{fig: nh_emissions}). TSAs 16, 24 and 40 remained net carbon sinks at all sampled years in both sets of estimates. TSAs 08 and 41 became net sources in some later years, with slight differences in the timing of these changes. Across the five TSAs, mean absolute differences in annual net flux ranged from $1.37\times10^4$ to $1.43\times10^5$ tC yr$^{-1}$. Percentage differences in net flux can be large when net flux is near zero, even if absolute differences in stocks are small.
 
 \begin{figure}
     \centering
     \includegraphics[width=1\linewidth]{no_harvest_emissions.pdf}
-    \caption{Annual net ecosystem carbon fluxes sampled at ten-year intervals under no harvest in timber supply area (TSA) 24. Positive values indicate net emissions.}
+    \caption{Annual net ecosystem carbon flux (tonnes of carbon per year, tC yr$^{-1}$) sampled at the end of each ten-year planning period under no harvest on the modelled land base of timber supply area (TSA) 24. Positive values indicate net emissions. ws3 = Wood Supply Simulation System yield-curve estimates; libCBM = implementation of the Carbon Budget Model of the Canadian Forest Sector.}
     \label{fig: nh_emissions}
 \end{figure}
 
-The curve layer therefore reproduces the reference model's no-harvest carbon stock dynamics within a few percent in every unit, with no systematic drift over the horizon (final-period differences in TSA 24 of 0.1\% ecosystem, 0.7\% biomass and 0.8\% \ac{DOM}). These comparisons assess the no-harvest curve approximation; the accounting identity checks establish a separate property, internal numerical consistency.
+The yield curves reproduced no-harvest carbon stock trajectories without substantial divergence from the direct simulations over the planning horizon. For example, final-period differences in TSA 24 were 0.1\% for ecosystem carbon, 0.7\% for biomass and 0.8\% for DOM.
 
 \subsubsection{Harvested landscapes}
-After removing duplicate and temporally offset harvest events from the validation harness, total area and harvest-event ledgers matched within numerical precision. Across the volume-maximizing schedules of the five units, period-mean absolute ecosystem-stock differences relative to libCBM were 1.2--2.7\% (biomass 1.1--2.2\%; dead organic matter 1.6--3.4\%). In TSA 24, mean ecosystem error was 1.38\%, but the terminal stock was overestimated by 21.7 MtC (79.6 MtCO$_2$). The corresponding terminal differences for the low- and high-displacement schedules were +3.0 and +45.0 MtCO$_2$, respectively. Single-stand diagnostics identified a one-year age-registration offset responsible for biomass differences; cycle-equilibrium DOM states and reference-age slash inputs differed from actual harvest histories. In TSA 24, the accumulated discrepancy was concentrated in repeatedly harvested cohorts, while opposing errors partially cancelled at the landscape scale. The original optimization records were unchanged by fixing the replay harness.
+Under the volume-maximizing harvest schedules, mean absolute percentage differences between the yield curve and direct libCBM estimates ranged from 1.2 to 2.7\% for ecosystem carbon, 1.1 to 2.2\% for biomass and 1.6 to 3.4\% for DOM across the five TSAs. In TSA 24, the mean ecosystem stock difference was 1.38\%, and the terminal ecosystem stock estimated from the yield curves exceeded the direct simulation estimate by 21.7 MtC (79.6 million tonnes of CO$_2$, MtCO$_2$). At a 100-year solid-wood half-life, terminal stocks for the low- and high-displacement emission-minimizing schedules were overestimated by 3.0 and 45.0 MtCO$_2$, respectively.
 
-\subsection{Minimize Net Forest Carbon Emissions}
+The stand-level comparisons indicated that a one-year difference in age assignment contributed to biomass discrepancies. The DOM trajectories derived from repeated rotations did not fully represent the effects of previous disturbances and the quantity of slash produced at actual harvest ages. In TSA 24, much of the accumulated discrepancy occurred in stands harvested repeatedly, although opposing errors partially offset one another at the landscape scale.
 
-\acp{HWP} and displacement enter the optimization through the product-pool model and the substitution credit, and the emission-minimizing solution responds strongly to both. Figure \ref{fig: 3d_graph} maps the optimal utilized harvest volume over the full parameter plane for the five management units; the \ac{TSA} 24 row illustrates the common structure. For displacement factors below $\approx$ 0.5 tC/tC the optimal solution harvests little at any half-life (in \ac{TSA} 24, less than 8\% of the base scenario). As the displacement factor rises the optimal harvest level increases toward, but does not reach, the volume-maximizing solution, reaching $1.07\times10^9$ m$^3$ (76\% of the base scenario) at a 200-year half-life and a displacement factor of 2.4 tC/tC. Half-life moves the threshold rather than determining it: at a 100-year half-life the mid-point of the transition - the displacement factor at which the optimal harvest crosses half of its observed response range - is 1.61 tC/tC, and it stays between 1.47 and 1.79 as the half-life spans 1-200 years.
+\subsection{Emission-minimizing harvest levels}
 
-The same qualitative transition appears in all five units, but its location is a property of the landscape as much as of the parameters (Figure \ref{fig: cross_tsa}, Table \ref{tab:units}). Mid-point thresholds at a 100-year half-life range from 0.95 tC/tC (\ac{TSA} 08) to 1.61 tC/tC (\ac{TSA} 24), and the onset of the transition (10\% of each unit's response range) varies more than five-fold at the same half-life, from 0.17 to 0.87 tC/tC. The spread of mid-point thresholds across units (0.66 tC/tC at a 100-year half-life) is comparable to the shift produced by moving the half-life across its full 1-200-year range within a unit (0.24-1.08 tC/tC depending on the unit). The form of the transition also differs: in \ac{TSA} 16 the emission-minimizing solution is complete cessation - zero harvest - for displacement factors up to 0.4 tC/tC at every half-life and for 153 of 200 half-lives at 0.5 tC/tC; overall, 1,446 of 5,000 scenarios have zero harvest, including some at displacement factors up to 1.1 tC/tC, while in \ac{TSA} 08 no scenario fully ceases harvesting. The units span a roughly 4.5-fold range in harvested area and more than a four-fold range in initial ecosystem carbon, yet the thresholds do not order with unit size or starting carbon ($|\rho|\leq 0.6$, Spearman rank correlation). Their strongest correlate is age structure: the mid-point threshold rises monotonically with the share of the landbase younger than 50 years, from 7\% in TSA 08 (the lowest threshold) to 41\% in TSA 24 (the highest; $\rho = 1.0$ across the five units at a 100-year half-life and 0.9 for the median threshold across half-lives). Carbon density ranks in the opposite direction ($\rho=-0.8$), but these correlations are descriptive (five units) and cannot isolate age structure from productivity or site carbon. Because the prescription set of this model is clearcut harvesting versus no harvest - the carbon curves are compiled on a fixed 120-year regeneration cycle while the optimizer selects from operable stands - these results characterize the climate-optimal harvest level, not silvicultural systems.
+Emission-minimizing harvest volume responded to both displacement factor and solid-wood half-life across the five TSAs (Figure~\ref{fig: 3d_graph}). In TSA 24, displacement factors below approximately 0.5 tC/tC yielded harvest levels below 8\% of the maximum feasible volume at every half-life. At a 200-year half-life and displacement factor of 2.4 tC/tC, optimal harvest reached $1.07\times10^9$ m$^3$ (76\% of the maximum feasible volume). The midpoint of the harvest response to displacement factor was 1.61 tC/tC at a 100-year half-life, and ranged from 1.47 to 1.79 tC/tC as half-life varied between 1 and 200 years.
+
+The transition from low to higher optimal harvest levels occurred in all five TSAs, but its position differed among landscapes (Figure~\ref{fig: cross_tsa}, Table~\ref{tab:units}). At a half-life of 100 years, displacement factors corresponding to the midpoint of the harvest response ranged from 0.95 tC/tC (TSA 08) to 1.61 tC/tC (TSA 24), and those at 10\% of the response ranged from 0.17 to 0.87 tC/tC. The difference in midpoint between landscapes (0.66 tC/tC) was comparable to the variation within a landscape over the full range of solid-wood half-lives (0.24--1.08 tC/tC, depending on the TSA). In TSA 16, no harvest minimized net emissions for displacement factors of 0--0.4 tC/tC at every half-life and at 0.5 tC/tC for 153 of the 200 half-lives. Overall, 1,446 of the 5,000 combinations in TSA 16 yielded zero harvest, including some with displacement factors as high as 1.1 tC/tC. In contrast, some harvesting was optimal in every scenario in TSA 08.
+
+The five TSAs differed approximately 4.5-fold in modelled land base area and more than fourfold in initial ecosystem carbon, and their rank correlations with the response midpoints were $|\rho|\leq0.6$ (Spearman rank correlation). The midpoints at a 100-year half-life increased with the proportion of the modelled land base younger than 50 years, from 7\% in TSA 08 to 41\% in TSA 24 ($\rho=1.0$ across the five TSAs; $\rho=0.9$ for the median midpoint across half-lives of 50--200 years). Carbon density was negatively associated with the transition midpoint ($\rho=-0.8$). With only five landscapes, these descriptive correlations cannot distinguish the influence of age structure, productivity and carbon density.
 
 \begin{figure}
     \centering
-    \includegraphics[width=1\linewidth]{five_tsa_surfaces.pdf}
-    \caption{Emission-minimizing utilized harvest volume over the harvested wood product (HWP) parameter plane for the five management units: for each unit (row), the 3D surface and the three orthographic views of the (solid-wood half-life, displacement factor) plane.}
+    \input{harvest_heatmaps}
+    \caption{Utilized harvest volume minimizing cumulative net emissions in each timber supply area (TSA), as a percentage of its maximum feasible harvest over 200 years, for all 200 solid-wood half-lives and 25 displacement factors (5,000 combinations per area). Displacement factors are tonnes carbon equivalent per tonne solid-wood product carbon (tC-equivalent/tC). Colours indicate successive ten-percentage-point ranges; light grey denotes zero harvest. All panels use the same scale.}
     \label{fig: 3d_graph}
 \end{figure}
 
 \begin{figure}
     \centering
-    \includegraphics[width=1\linewidth]{cross_tsa_thresholds.pdf}
-    \caption{Displacement-factor transition thresholds by solid-wood half-life for the five management units. Lines: mid-point of the transition (first interpolated crossing of the midpoint between each unit's minimum and maximum harvest on the tested displacement axis at that half-life); bands: 10-90\% of that range.}
+    \input{transition_bands}
+    \caption{Displacement factors (tonnes carbon equivalent per tonne solid-wood product carbon, tC-equivalent/tC) at the midpoint (line) and between the 10\% and 90\% response points (shading) of the optimal harvest response at each tested solid-wood half-life. Percentages denote relative positions between minimum and maximum optimal harvest at each half-life, not percentages of maximum feasible harvest. All five timber supply areas (TSAs) use the same axis scales.}
     \label{fig: cross_tsa}
 \end{figure}
 
 \begin{figure}
     \centering
     \includegraphics[width=0.9\linewidth]{tsa_overlay.pdf}
-    \caption{Transition midpoints by half-life for the five management units (solid lines), with published displacement-factor ranges shown for context: the 95\% range of \citet{leskinen2018}, the middle estimates of \citet{sathreoconnor2010}, and the span between Canadian general-use and building-only assumptions \citep{smyth2017substitution,smyth2020climate}. Dotted lines denote IPCC half-life defaults. The shaded ranges are not probability distributions for the study landscapes; the Canadian band joins contrasting scenarios, not a continuous empirical uncertainty interval.}
+    \caption{Displacement factors (DF; tonnes carbon equivalent per tonne solid-wood product carbon, tC/tC) at the midpoint of the harvest response for the five timber supply areas (TSAs). Solid lines show the estimated midpoints ($\mathrm{df}_{0.5}$); shading, clipped to the plotted displacement-factor range, shows the central 95\% of published estimates in \citet{leskinen2018}, the middle estimates of \citet{sathreoconnor2010}, and the span between Canadian general-use and building-only life-cycle assessment (LCA) substitution scenarios \citep{smyth2017substitution,smyth2020climate}. Dotted lines denote the Intergovernmental Panel on Climate Change (IPCC) default half-lives (2, 25 and 35 years). The shaded ranges are not statistical uncertainty in displacement factors for the study landscapes.}
     \label{fig: overlay}
 \end{figure}
 
 
 \subsection{Harvest responses under published substitution assumptions}
-The displacement factors reported by \citet{leskinen2018} span a wide range (95\% of estimates between $-0.7$ and 5.1 tC/tC). This is a distribution of heterogeneous published estimates, not a confidence interval for the effective factor of any study landscape. Within its intersection with our tested domain (0--2.4 tC/tC), optimal harvest in TSA 24 ranges from 1.3\% to 75.8\% of the volume-maximizing base over the tested half-lives.
+The harvest response midpoints lie within the range of displacement estimates synthesized by \citet{leskinen2018} (95\% between $-0.7$ and 5.1 tC/tC; Figure~\ref{fig: overlay}). Over the tested displacement factors (0--2.4 tC/tC) and solid-wood half-lives, optimal harvest in TSA 24 ranged from 1.3\% to 75.8\% of maximum feasible harvest. The published estimates encompass heterogeneous products and substitution assumptions, rather than uncertainty in a single displacement factor.
 
-The contrasting Canadian end-use assumptions in \citet{smyth2020climate}, drawing in part on \citet{smyth2017substitution}, provide a more directly interpretable comparison: 0.45--0.54 tC/tC for a general product basket and 2.1--2.2 tC/tC if incremental solid wood replaces steel and concrete in buildings. Table~\ref{tab:evidence_harvest} reports the extrema of optimal harvest over the existing grid cells within each interval and across the full half-life axis. The general-use interval contains only $df=0.5$ at our grid resolution; the building-only interval contains two grid points. These are scenario extrema, not uncertainty intervals or interpolated predictions at the interval endpoints. The underlying Canadian studies estimate avoided emissions for marginal product substitution; our experiment applies these factors to all modelled solid-wood inflows, a proportional scaling assumption that need not hold for large changes in harvest.
+Canadian estimates differ substantially depending on the assumed end use of wood: 0.45--0.54 tC/tC for a general product basket and 2.1--2.2 tC/tC when additional solid wood replaces steel and concrete in buildings \citep{smyth2020climate,smyth2017substitution}. We compared optimal harvest ranges across the full solid-wood half-life range using displacement factors within each published interval (0.5 tC/tC for general use and 2.1 and 2.2 tC/tC for building use; Table~\ref{tab:evidence_harvest}). These ranges describe the results for the tested scenarios, rather than interpolation to the endpoints of the published estimates. The Canadian studies estimate avoided emissions from marginal product substitution; applying their factors to all solid-wood inflows assumes that avoided emissions increase in proportion to harvest.
 
 \begin{table}[htbp]
 \centering
@@ -462,53 +481,59 @@ TSA 40 & 16.9--28.3 & 46.7--65.3 \\
 TSA 41 & 31.2--40.3 & 50.5--66.0 \\
 \hline
 \end{tabular}
-\caption{Optimal utilized harvest as a percentage of the corresponding volume-maximizing base, under two Canadian solid-wood displacement assumptions. Ranges are minimum and maximum across selected displacement grid cells and solid-wood half-lives of 1--200 years. Source: archived decision-under-evidence records.}
+\caption{Optimal utilized harvest as a percentage of the maximum feasible harvest in each timber supply area under two Canadian solid-wood substitution assumptions. Ranges span solid-wood half-lives of 1--200 years and tested displacement factors of 0.5 tC/tC (general use) or 2.1--2.2 tC/tC (buildings only); tC/tC = tonnes carbon equivalent per tonne solid-wood product carbon.}
 \label{tab:evidence_harvest}
 \end{table}
 
-The two scenarios yield non-overlapping harvest ranges in all five units. In TSA 16 the general-use assumption leads to zero or negligible harvest, whereas the building-only assumption permits up to approximately half the base. In TSA 24 the contrast is 3--7\% versus 36--71\%. This difference is conditional on our fixed product mix, forest model and objective; the two end-use assumptions do not constitute a probability distribution of realized substitution.
+Optimal harvest ranges under the general-use and building-only substitution assumptions did not overlap in any of the five TSAs. In TSA 16, optimal harvest was zero or negligible under general use and reached approximately half the maximum feasible volume under building-only use. In TSA 24, the corresponding harvest ranges were 3--7\% and 36--71\% of maximum feasible volume.
 
 \subsection{Near-optimal harvest ranges}
-All 270 solves returned optimal status (two extrema required the documented no-matrix-scaling fallback in HiGHS 1.15.1). The 30 baseline objectives and harvest volumes reproduced the corresponding grid records within $7.2\times10^{-7}$ tCO$_2$-equivalent and $1.2\times10^{-7}$ m$^3$, respectively. The maximum difference between coefficient-based and trajectory-recomputed emissions was 0.052 tCO$_2$-equivalent; maximum harvest difference was 0.087 m$^3$. Under the numerical exact-optimal slack, interval widths were negligible at landscape scale (maximum 18.2 m$^3$). At tolerances of 0.1\%, 1\% and 5\% of $|f^*|$, median widths were 5.1\%, 17.1\% and 36.6\% of reference harvest, respectively (ranges 0.47--10.4\%, 4.2--30.7\% and 15.8--65.0\%; Figure~\ref{fig:near_optimal}). Intervals widened monotonically with tolerance. Low- and high-displacement intervals were disjoint in all ten landscape--half-life combinations at 0.1\% and 1\% (minimum gaps of 16.4 and 4.5 percentage points of reference harvest, respectively); at 5\%, eight of ten pairs overlapped.
+For solutions within the numerical tolerance of minimum net emissions, harvest intervals were at most 18.2 m$^3$ over 200 years across the modelled land base of a TSA. Allowing net emissions to increase by 0.1\%, 1\% and 5\% of the magnitude of minimum net emissions yielded median harvest interval widths of 5.1\%, 17.1\% and 36.6\% of maximum feasible volume, respectively (ranges of 0.47--10.4\%, 4.2--30.7\% and 15.8--65.0\%; Figure~\ref{fig:near_optimal}). At the 0.1\% and 1\% levels, near-optimal harvest intervals under low and high displacement did not overlap for any of the ten combinations of TSA and half-life. The smallest gaps between intervals were 16.4 and 4.5 percentage points of maximum feasible harvest, respectively. At 5\%, eight of these ten pairs of intervals overlapped.
 
 \begin{figure}[p]
     \centering
     \includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{near_optimal_intervals.pdf}
-    \caption{Near-optimal utilized harvest intervals for five timber supply areas at solid-wood half-lives of 30 and 100 years. Each panel compares low (0.5), intermediate (rounded transition midpoint) and high (2.2) displacement factors in tC/tC. Harvest is expressed as a fraction of the volume-maximizing reference. Lines show extrema under the indicated objective tolerances (percent of the absolute baseline optimum); open circles denote the baseline optimum.}
+    \caption{Near-optimal utilized harvest intervals for five timber supply areas (TSAs) at solid-wood half-lives of 30 and 100 years. Each panel compares low (0.5), intermediate (df50: tested displacement factor nearest the response midpoint) and high (2.2) displacement factors in tonnes carbon equivalent per tonne solid-wood product carbon (tC/tC). Harvest is expressed as a fraction of maximum feasible harvest (base-scenario volume). Vertical bars show ranges of feasible harvest at the indicated allowable increase in net emissions (percentage of $|f^*|$, the magnitude of minimum cumulative net emissions). Exact optimum denotes zero allowable increase, apart from a small numerical tolerance; open circles denote the original emission-minimizing solutions (baseline optima).}
     \label{fig:near_optimal}
 \end{figure}
 
-The 0.1\%, 1\% and 5\% tolerances corresponded to 0.015--0.057\%, 0.15--0.57\% and 0.73--2.84\% of initial ecosystem carbon, respectively. Median fractions of the improvement over no harvest were 0.38\%, 3.8\% and 19.1\% (excluding cells with negligible improvement). In TSA 24 ($hl=30$, $df=0.5$), the 5\% tolerance was 6.5 times the entire improvement over no harvest. In TSA 16 at low displacement the optimum was zero harvest at both half-lives, yet the 5\% tolerance permitted harvest of up to 15.8\% and 21.8\% of reference volume, respectively. Thus the objective-relative tolerance is not necessarily small relative to the benefit of optimized harvesting.
+The allowed increases in net emissions of 0.1\%, 1\% and 5\% of the magnitude of minimum net emissions corresponded to 0.015--0.057\%, 0.15--0.57\% and 0.73--2.84\% of initial ecosystem carbon, respectively, expressed in equivalent units. For scenarios with a measurable reduction in emissions relative to no harvest, the allowances represented median values of 0.38\%, 3.8\% and 19.1\% of that reduction. In TSA 24 ($hl=30$, $df=0.5$), the 5\% allowance was 6.5 times the entire reduction achievable relative to no harvest. In TSA 16 at low displacement, no harvesting minimized emissions at both half-lives, yet the 5\% allowance permitted harvesting of up to 15.8\% and 21.8\% of maximum feasible volume at half-lives of 30 and 100 years, respectively. A small percentage increase relative to the optimum can therefore represent a substantial loss of the estimated benefit relative to no harvest.
+
+\subsection{Additional sensitivity analysis}
+In TSA 24, the harvest volume at a displacement factor of 2.0 was 2.9--10.3 times that at 0.5 across the six configurations, including the reference. Absolute harvested volumes varied considerably among these configurations, which included scenarios of different planning-horizon duration.
 
 \section{Discussion}
 \label{sec:discussion}
-\subsection{Model performance and decision precision}
-The internal accounting identity establishes numerical consistency; direct libCBM replays assess the carbon-curve approximation under common model assumptions, not agreement with field observations. Despite relatively small percentage stock discrepancies, absolute terminal discrepancies in the five volume-maximizing schedules were 1.3--125 times the median 0.1\% near-optimal objective tolerance for the corresponding unit; in TSAs 08 and 24 they exceeded even the median 5\% tolerance. For TSA 16 the maximum ecosystem discrepancy across periods was 32.7 MtCO$_2$, about 53\% of the difference between the two separately optimized low- and high-displacement objective values at a 100-year half-life. This is a scale comparison across different objective functions, not a decision margin. Terminal stock error also varied with harvest intensity and sign. Differential ecosystem-stock errors and potential errors in HWP inflows were not propagated through the optimization; we cannot establish whether the reported transition midpoints, interval widths or cross-scenario separations would persist under corrected carbon curves. The findings characterize the registered model, not the precision of real-world carbon performance.
+\subsection{Accuracy of carbon estimates and implications for optimization}
+Carbon yield curves permit forest carbon to be included in linear optimization, but their accuracy is important when comparing schedules with similar carbon outcomes. Although stock estimates generally agreed within a few percent with the direct libCBM simulations, absolute terminal ecosystem stock differences for volume-maximizing schedules were 1.3--125 times the median 0.1\% allowable increase in net emissions for the corresponding TSA. In TSAs 08 and 24 these stock differences exceeded even the median 5\% allowance. In TSA 16, the greatest ecosystem stock discrepancy during the planning horizon (32.7 MtCO$_2$) was approximately 53\% of the difference between minimized net emissions at low and high displacement (100-year half-life). The latter comparison illustrates the magnitude of the discrepancy relative to differences between scenarios with different substitution assumptions, not the effect of correcting the carbon curves on schedule rankings.
 
-\subsection{Climate Change Implications}
-Studies have reported climate benefits of both increased harvest and reduced logging, depending on system boundaries, time horizons and assumptions \citep{gustavsson2017climate,heinonen2017scenario,leturcq2020ghg,skytt2021climate,soimakallio2022closing,dymond2025reducing}. Our five-landscape results show how strongly such assumptions can alter the selected harvest level even when the optimization structure is held constant. The broad overlap of transition midpoints with published displacement estimates (Figure~\ref{fig: overlay}) and the contrasting Canadian end-use scenarios (Table~\ref{tab:evidence_harvest}) illustrate why the tested substitution assumptions do not yield a consistent model-optimal harvest recommendation. This accords with the emphasis on system boundaries, market responses and uncertainty in \citet{weberblaschke2026assessment}.
+The direction and magnitude of terminal stock errors varied with the harvest schedule. Scheduling results were obtained using the original yield curve approximations; we did not re-optimize with corrected estimates of ecosystem and merchantable carbon. Consequently, we cannot determine whether the reported transition midpoints, near-optimal harvest intervals or their separation under contrasting substitution assumptions would persist with more accurate carbon curves.
 
-For fixed parameters, a range of harvest levels satisfies the tested model-relative objective tolerances. This distinction matters for policy: widely separated optimal volumes need not imply equally large differences in carbon performance, and near-optimality offers conditional flexibility for other management objectives. Overlap between low- and high-displacement harvest intervals does not demonstrate a common schedule that is near-optimal under both assumptions. The appropriate tolerance is a decision choice rather than an estimated physical error margin.
+\subsection{Implications for forest management and climate mitigation}
+Studies have reported climate benefits of both increased harvesting and reduced logging, depending on system boundaries, time horizons and assumptions \citep{gustavsson2017climate,heinonen2017scenario,leturcq2020ghg,skytt2021climate,soimakallio2022closing,dymond2025reducing}. Our results show how substantially product assumptions alone can alter the preferred harvest level, even when the forest management formulation is held constant. The harvest response midpoints fall within published ranges of displacement factors (Figure~\ref{fig: overlay}), and the two Canadian end-use assumptions lead to markedly different optimal harvest levels in each TSA (Table~\ref{tab:evidence_harvest}). This is consistent with the importance of system boundaries, market responses and uncertainty highlighted by \citet{weberblaschke2026assessment}.
 
-The median 10--90\% transition width at a 100-year half-life is 1.8 tC/tC, or 75\% of the tested displacement axis. The response is therefore better characterized as a broad transition than as a universal tipping point. Its location also varies among landscapes. Product durability, maintenance and end use can be influenced by procurement, design standards and contractual requirements. Substitution is more difficult to guarantee: it depends on whether additional wood use actually reduces production or consumption of competing materials, on market leakage, and on future production technologies and emissions intensities. Policies should specify the counterfactual and the basis for avoided-emissions credits, monitor product outcomes where feasible, and treat uncertain substitution performance explicitly rather than assume it is fixed over the planning horizon.
+For a given set of product assumptions, large differences in harvest volume need not entail large differences in modelled net emissions. The resulting flexibility may allow forest managers to accommodate other objectives, such as timber supply or biodiversity, at relatively small increases in net emissions. Low- and high-displacement harvest intervals overlapped at the 5\% allowance in most cases, but common harvest volumes need not correspond to the same harvest schedules. The allowable increase in emissions is a management preference and should not be confused with uncertainty in carbon estimates.
+
+At a 100-year half-life, the median distance between the 10\% and 90\% response points was 1.8 tC/tC, or 75\% of the tested displacement factor range. Thus, the change from low to high optimal harvest generally occurred over a broad range of displacement factors, rather than at a single common threshold. Product durability and end use can be influenced through procurement, design and contractual requirements. Substitution is less directly controllable: it depends on whether additional wood use reduces consumption or production of competing materials, market leakage, and future production technologies and emissions intensities. Forest climate strategies based on substitution should specify which materials or products would otherwise be used and account for uncertainty in avoided emissions.
 
 \subsection{Limitations}
-The objective telescopes to terminal system stocks and cumulative substitution (Eq.~\ref{eq:14}), so the optimum depends on the horizon and does not independently value earlier versus later emissions. The 200-year horizon, deterministic yield trajectories, fixed allocation and first-order decay are experimental assumptions; future wildfire, pests, climate-driven growth changes, market feedbacks, explicit end-of-life pathways and time-varying displacement are not represented. First-order decay also imposes a constant retirement hazard that need not reproduce observed product service-life distributions \citep{spearhart2025}. These are conditional carbon scenarios, not predictions of future harvest policy or all-sector climate outcomes.
+The objective depends on terminal system carbon stocks and cumulative substitution (Eq.~\ref{eq:14}), without independently weighting the timing of emissions. Harvest levels minimizing net emissions therefore depend on the length of the planning horizon. We assumed a 200-year horizon, deterministic forest growth, fixed product allocation and first-order product decay. Carbon stocks outside the modelled land base were excluded, and the full area of retained stands approximates the actual THLB. Assigning a single CBM ecological region to all development types limits representation of spatial variation in carbon dynamics. Future wildfire, pests, climate effects on growth, market responses, explicit end-of-life pathways and changes in displacement over time were not represented. First-order decay assumes a constant retirement hazard and may not reproduce actual product service-life distributions \citep{spearhart2025}. The end-of-period allocation of harvested carbon to product pools postpones decay until the next ten-year period; this convention can affect estimated terminal stocks, especially for short-lived products. These scenarios are intended to compare harvesting alternatives under specified assumptions rather than forecast future climate or timber markets.
 
-The prescription set comprises clearcutting and no harvest, with operable ages of 80--400 years. The optimizer selects harvest ages within the feasible set; the 120-year reference rotation is a carbon curve compilation convention, not a fixed decision rotation. Partial harvesting and other silvicultural systems are not tested. The 5\% even-flow band also shapes the feasible set. At three TSA 24 reference cells (100-year half-life and displacement factors 0.5, 1.0 and 2.0), six configurations including the baseline test variations in even-flow, horizon and product allocation. The harvest at $df=2.0$ is 2.9--10.3 times that at $df=0.5$ across these configurations, while absolute harvested volumes differ considerably among configurations. Comparisons across horizons necessarily include different accumulation periods. These spot checks support the qualitative direction of the response, not robustness of precise harvest targets. The near-optimal experiment evaluates selected cells, not the entire parameter grid.
+Only clearcut and no-harvest prescriptions were tested; partial harvesting and other silvicultural systems were not represented. The carbon curves were derived from repeated harvests at age 120 years, irrespective of actual harvest ages and stand histories. The additional sensitivity analysis in TSA 24 supports the direction of the harvest response to substitution under the tested assumptions, but covers only one landscape, one half-life and selected displacement factors, and total harvest volumes over different planning horizons are not directly comparable. Near-optimal harvest ranges were evaluated for selected parameter combinations only.
 
-Future optimization campaigns should correct curve age registration and represent history-dependent DOM. The current results retain the archived curve approximation to characterize its decision sensitivity; they do not establish the robustness of that sensitivity to alternative carbon models. The first-rotation-to-cycle residual alone ranges from $-0.2$\% to $+2.3$\% of initial ecosystem carbon across units. Finally, the displacement factors are expressed per tonne of solid-wood product carbon. Under the 85\% utilization and equal paper--solid split, the transition midpoints at a 100-year half-life correspond to effective credits of 0.40--0.68 tC per tonne of harvested merchantable carbon. Published factors differ in system boundaries and end uses \citep{leskinen2018,weberblaschke2026assessment}; the comparison is illustrative rather than a formal calibration of realized market substitution.
+More accurate carbon yield curves are needed to represent the effects of stand age and disturbance history on carbon stocks, particularly DOM. The difference between first-rotation and repeated-rotation post-harvest carbon stocks alone amounted to $-0.2$\% to $+2.3$\% of initial ecosystem carbon across TSAs. Furthermore, the displacement factors are specified per tonne of solid-wood product carbon, not per tonne of harvested merchantable carbon. Under the assumed 85\% utilization and 50\% solid-wood allocation, the midpoint displacement factors at a 100-year half-life correspond to avoided emissions of 0.40--0.68 tC-equivalent per tonne of harvested merchantable carbon. Published factors differ in system boundaries and end uses \citep{leskinen2018,weberblaschke2026assessment}; estimating effective substitution in a particular forest sector would require information about realized product use and market responses.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-Across five interior British Columbia landscapes, contrasting harvested wood product assumptions yield different model-optimal harvest levels under the specified cumulative net-emissions objective. Near-optimal harvest intervals broaden with objective tolerance; low- and high-displacement intervals remain separated at tighter tolerances within the model. Harvested-landscape replay reveals structural carbon-curve discrepancies that preclude treating those numerical results as validated harvest prescriptions. The analysis motivates explicit treatment of product lifetimes, counterfactual substitution, near-optimal alternatives and forest carbon model uncertainty in forest-climate planning.
+Across the modelled timber harvesting land bases of five landscapes in interior British Columbia, optimal harvest volume for cumulative net emissions varied with solid-wood product lifetime, material substitution and landscape characteristics. Low and high assumptions for avoided emissions from substitution resulted in distinct optimal harvest ranges. However, permitting modest increases in modelled net emissions could accommodate a much wider range of harvest levels. Differences between carbon yield curves and direct carbon simulations caution against interpreting these harvest levels as precise management prescriptions, especially when projected differences in emissions are small. Forest management planning for climate change mitigation should consider product lifetimes and realistic end uses alongside forest carbon uncertainty and the availability of near-optimal harvesting alternatives.
 
 \newpage
 
 \section*{CRediT authorship contribution statement}
 \label{sec: CRediT}
-\textbf{G.P.:} Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing -- original draft, Writing -- review and editing. \textbf{K.C.:} Conceptualization, Methodology, Software, Formal analysis, Investigation, Writing -- original draft. \textbf{E.G.:} Writing -- review and editing. \textbf{S.G.:} Writing -- review and editing. \textbf{W.Y.:} Conceptualization, Data curation, Writing -- review and editing.
+\textbf{G.P.:} Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing -- original draft, Writing -- review and editing. \textbf{K.C.:} Writing -- review and editing.
+% Confirm all contributions and the final manuscript with both authors before submission.
 
 
 \section*{Competing interests}
@@ -520,13 +545,16 @@ This work was supported by the Natural Sciences and Engineering Research Council
 
 \section*{Acknowledgements}
 \label{sec:acknowledgments}
-The authors used ChatGPT for manuscript review, drafting and editing (GPT-6.2 for the final revision).
+We thank Elaheh Ghasemi and Salar Ghotb for their contributions to preliminary manuscript drafts.
+% Confirm express permission to be named in the acknowledgements before submission.
+
+ChatGPT (GPT-6.2 for the present revision) assisted with manuscript drafting, review and editing.
 % Confirm ChatGPT model/version(s) and actual usage before submission.
 
 
 \section*{Data availability statement}
 \label{sec: data availability}
-The data and code supporting this study are available in the UBC-FRESH fresh-yan repository (\url{https://github.com/UBC-FRESH/fresh-yan}), which contains the model inputs, the generated model records, and the analysis scripts; the original campaign release v0.1.3 is archived on Zenodo \citep{freshyan2026v013} (\url{https://doi.org/10.5281/zenodo.23518081}). The added near-optimality, replay and audit records are archived in release \texttt{v0.2.0-rc1} on Zenodo \citep{freshyan2026v020rc1} (\url{https://doi.org/10.5281/zenodo.25268482}). The software is distributed under the MIT license; reuse of underlying input datasets is subject to their respective terms. The five open model instances (commit pins in the computational reproducibility records) are available in the UBC-FRESH GitHub organization (femic-tsa08-instance, femic-tsa16-instance, femic-tsa24-instance, femic-tsa40-instance and femic-tsa41-instance), with data mirrored on the Arbutus S3 object store. 
+Data, modelling code and analysis scripts are available in the UBC-FRESH fresh-yan repository (\url{https://github.com/UBC-FRESH/fresh-yan}). The five-landscape computational experiments and the subsequent near-optimal harvest analysis and carbon stock comparisons reported in this study are archived on Zenodo \citep{freshyan2026v013,freshyan2026v020rc1} at \url{https://doi.org/10.5281/zenodo.23518081} and \url{https://doi.org/10.5281/zenodo.25268482}, respectively. The software is distributed under the MIT license; reuse of input datasets is subject to their respective terms. The five input datasets are available at \url{https://github.com/UBC-FRESH/femic-tsa08-instance}, \url{https://github.com/UBC-FRESH/femic-tsa16-instance}, \url{https://github.com/UBC-FRESH/femic-tsa24-instance}, \url{https://github.com/UBC-FRESH/femic-tsa40-instance}, and \url{https://github.com/UBC-FRESH/femic-tsa41-instance}. The exact dataset versions used in the experiments are identified in the archived research data. The archived HectaresBC timber harvesting land base raster (\texttt{misc.thlb.tif}) is mirrored in the FEMIC public data repository (\url{https://github.com/UBC-FRESH/femic-public-data/blob/5c6af834119116240018c3c13f2acab3c8229fa2/data/misc.thlb.tif}).
 
 \end{linenumbers}
 %% If you have bibdatabase file and want bibtex to generate the
